@@ -1,0 +1,615 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreetCoffee — Ngopi Sesuai Mood, Jajan Sesuai Budget (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream': '#F9F6EF',
+        'on-cream': '#3A2A2E',
+        'oat': '#E9E2D6',
+        'on-oat': '#3A2A2E',
+        'latte': '#BFAE8E',
+        'on-latte': '#3A2A2E',
+        'plum': '#3A2A2E',
+        'on-plum': '#F9F6EF',
+        'forest': '#426B55',
+        'on-forest': '#F9F6EF',
+        'sage': '#96C7A9',
+        'muted': '#6B5A5E',
+        'danger': '#A3321F',
+        'on-danger': '#F9F6EF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-cream text-plum font-body text-body-md antialiased overflow-x-hidden">
+  <div class="min-h-[1024px] w-full bg-cream flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. HEADER -->
+    <header class="sticky top-0 z-30 bg-cream border-b border-plum/10">
+      <div class="max-w-[1200px] mx-auto px-xl py-md flex items-center justify-between gap-lg">
+        <a href="#top" class="inline-flex items-center min-h-[44px] font-headline text-headline-md uppercase tracking-tight text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+          <span data-design-text-token="headline-md">StreetCoffee</span>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex items-center gap-md">
+          <a href="#paling-dicari" class="inline-flex items-center justify-center min-h-[44px] px-lg rounded font-label text-label-md uppercase text-plum hover:bg-oat transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+            <span data-design-text-token="label-md">Menu</span>
+          </a>
+
+          <!-- COMPONENT: button-with-icon (Desktop header cart button replacing sticky bottom bar) -->
+          <button id="header-cart-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-label="Lihat Keranjang, 2 item, Rp50.000" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-full bg-forest text-on-forest font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-sm">Keranjang</span>
+            <span id="header-cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-hidden="true" class="inline-flex items-center justify-center min-w-6 h-6 px-xs rounded-full bg-cream text-plum font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+            <span id="header-cart-total" class="font-label text-label-sm text-cream tabular-nums" data-design-text-token="label-sm">· Rp50.000</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col gap-section pt-2xl">
+
+      <!-- 2. HERO -->
+      <section class="w-full max-w-[1200px] mx-auto px-xl">
+        <div class="grid grid-cols-12 gap-2xl items-center">
+          <div class="col-span-6 flex flex-col gap-lg">
+            <div class="flex flex-wrap items-center gap-md">
+              <div class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-oat text-on-oat">
+                <!-- COMPONENT: badge-dot -->
+                <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Outlet sedang buka" class="inline-block w-[8px] h-[8px] rounded-full bg-forest"></span>
+                <span class="font-label text-label-sm uppercase text-plum" data-design-text-token="label-sm">Buka · 08:00–22:00 WIB</span>
+              </div>
+              <span class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">Pickup &amp; Dine-in</span>
+            </div>
+
+            <div class="flex flex-col gap-md">
+              <h1 class="font-headline text-display-lg uppercase text-plum text-balance" data-design-text-token="display-lg">
+                NGOPI SESUAI MOOD, JAJAN SESUAI BUDGET.
+              </h1>
+              <p class="font-body text-body-lg text-plum text-pretty max-w-prose" data-design-text-token="body-lg">
+                Pilih, racik sesuai selera, pantau sampai jadi.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-md pt-xs">
+              <!-- COMPONENT: button-primary -->
+              <a href="#paling-dicari" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[48px] px-xl py-md rounded bg-forest text-on-forest font-label text-label-md uppercase tracking-wider transition-colors duration-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+                <span data-design-text-token="label-md">Gas Pesan</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-span-6">
+            <!-- Hero Photo with Notched Corner & Original Coffee Cup Doodle -->
+            <div class="relative w-full rounded-xl overflow-hidden bg-oat">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDDMbDllgTbc2BBX40EJYn8vT4CChH4uc7evZTVJQtdHsYFcc-gBmlSrWaGUocdPhksltpGZHeq4G14cY38G-ZpcE6ymqEwJxsbW31iZhKIDbHKySMToo-JRzg1sYPg1knqM8mmxfsHJn_tZOsMbfPjz6RzhhxB8W0g7jdFQ83V980qNpHpsqHX2reYGXcxfn5Up5ZqZSpErlkhEAR_-WZL-tieBL44ajBjf0YMa7IBl2wkQDY1Q1YZu_oYVoU" alt="Teman-teman muda Indonesia menikmati es kopi bersama di StreetCoffee" class="w-full aspect-[4/3] object-cover block">
+              <!-- Notched top-right corner with original thin-line coffee cup doodle -->
+              <div class="absolute top-0 right-0 bg-cream pl-md pb-sm rounded-bl-lg flex items-center gap-xs">
+                <div class="w-12 h-12 rounded-full bg-oat flex items-center justify-center" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3A2A2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 9h11v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V9Z"></path>
+                    <path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"></path>
+                    <path d="M8 5c0-1 .8-1.5.8-2.5M12 5c0-1 .8-1.5.8-2.5"></path>
+                  </svg>
+                </div>
+              </div>
+              <!-- Notched bottom-left corner -->
+              <div class="absolute bottom-0 left-0 bg-cream pt-sm pr-md rounded-tr-lg">
+                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-plum text-on-plum font-label text-label-sm uppercase" data-design-text-token="label-sm">
+                  Tanpa Antre
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CATEGORY SHORTCUTS -->
+      <section aria-labelledby="cat-heading" class="w-full bg-oat py-2xl">
+        <div class="max-w-[1200px] mx-auto px-xl">
+          <div class="flex items-center justify-between mb-lg">
+            <h2 id="cat-heading" class="font-headline text-headline-md uppercase text-plum" data-design-text-token="headline-md">
+              Pilih Kategori
+            </h2>
+            <span class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">4 Pilihan</span>
+          </div>
+
+          <div class="grid grid-cols-4 gap-lg items-stretch">
+            <!-- COMPONENT: card-interactive -->
+            <a href="#paling-dicari" data-category-shortcut="Kopi" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-cream text-on-cream rounded-md p-lg flex flex-col justify-between gap-lg min-h-[112px] h-full transition-colors duration-state-change hover:bg-latte/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+              <span class="material-symbols-outlined text-[24px] text-forest" aria-hidden="true">local_cafe</span>
+              <div>
+                <h3 class="font-headline text-headline-md uppercase text-plum" data-design-text-token="headline-md">Kopi</h3>
+                <p class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Espresso &amp; Susu</p>
+              </div>
+            </a>
+
+            <a href="#paling-dicari" data-category-shortcut="Non-Kopi" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-cream text-on-cream rounded-md p-lg flex flex-col justify-between gap-lg min-h-[112px] h-full transition-colors duration-state-change hover:bg-latte/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+              <span class="material-symbols-outlined text-[24px] text-forest" aria-hidden="true">emoji_food_beverage</span>
+              <div>
+                <h3 class="font-headline text-headline-md uppercase text-plum" data-design-text-token="headline-md">Non-Kopi</h3>
+                <p class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Matcha &amp; Cokelat</p>
+              </div>
+            </a>
+
+            <a href="#paling-dicari" data-category-shortcut="Makanan Berat" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-cream text-on-cream rounded-md p-lg flex flex-col justify-between gap-lg min-h-[112px] h-full transition-colors duration-state-change hover:bg-latte/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+              <span class="material-symbols-outlined text-[24px] text-forest" aria-hidden="true">rice_bowl</span>
+              <div>
+                <h3 class="font-headline text-headline-md uppercase text-plum" data-design-text-token="headline-md">Makanan Berat</h3>
+                <p class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Rice Bowl Hangat</p>
+              </div>
+            </a>
+
+            <a href="#paling-dicari" data-category-shortcut="Camilan" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-cream text-on-cream rounded-md p-lg flex flex-col justify-between gap-lg min-h-[112px] h-full transition-colors duration-state-change hover:bg-latte/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+              <span class="material-symbols-outlined text-[24px] text-forest" aria-hidden="true">bakery_dining</span>
+              <div>
+                <h3 class="font-headline text-headline-md uppercase text-plum" data-design-text-token="headline-md">Camilan</h3>
+                <p class="font-label text-label-sm text-muted" data-design-text-token="label-sm">Pastry &amp; Bites</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PALING DICARI (4-COLUMN PRODUCT GRID) -->
+      <section id="paling-dicari" aria-labelledby="popular-heading" class="w-full max-w-[1200px] mx-auto px-xl flex flex-col gap-xl">
+        <div class="flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <h2 id="popular-heading" class="font-headline text-headline-lg uppercase text-plum" data-design-text-token="headline-lg">
+              PALING DICARI
+            </h2>
+            <!-- Original thin-line coffee beans SVG doodle -->
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#3A2A2E" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <ellipse cx="10" cy="11" rx="4.5" ry="6.5" transform="rotate(-20 10 11)"></ellipse>
+              <path d="M8.5 5.5c1.5 3.5.5 7 3 10.5"></path>
+              <ellipse cx="19" cy="17" rx="4" ry="5.5" transform="rotate(25 19 17)"></ellipse>
+              <path d="M21 12.5c-1.5 2.5-.5 5.5-2.5 8.5"></path>
+            </svg>
+          </div>
+          <span id="filter-status-text" class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">4 Menu</span>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-4 gap-lg items-stretch">
+          <!-- Card 1: Kopi Susu Gula Aren -->
+          <!-- COMPONENT: card-action -->
+          <article data-product-card data-price="22000" data-category="Kopi" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-oat text-on-oat rounded-md p-md flex flex-col justify-between gap-md h-full">
+            <div class="flex flex-col gap-md">
+              <div class="relative aspect-[4/5] w-full rounded-md overflow-hidden bg-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAceXfiu4Vp6I3BgCjDBbjMRPOwuW70ahnrrWTKC2SeIXwvZqgPyMwjjZcvj7t8MJ36zo0RzdC1Tg5Te4GaYWQjxiy7fNftHf7ksoB9sPnGpVvYKrmtcInUSSshNhf8X1aJvh9xCM_dIlPzdTBo83lLTvdb7jzKPb0YlPtpyxzKS0rh9uhrBG0ShZSI8jqEorrQEAQLqRoxl_ZbklA57GaP5e-gr8oD-18GNKHDQSKKhfXyMgMOUOg" alt="Kopi Susu Gula Aren" class="w-full h-full object-cover">
+                <div class="absolute top-0 left-0 bg-oat pr-sm pb-xs rounded-br-md">
+                  <span class="inline-block px-sm py-xs rounded-full bg-forest text-on-forest font-label text-label-sm uppercase" data-design-text-token="label-sm">Best Seller</span>
+                </div>
+              </div>
+              <div class="px-xs flex flex-col gap-xs">
+                <span class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">Kopi</span>
+                <h3 class="font-body text-body-md font-bold text-plum leading-snug line-clamp-2" data-design-text-token="body-md">Kopi Susu Gula Aren</h3>
+              </div>
+            </div>
+            <footer class="px-xs pt-xs flex items-center justify-between gap-xs">
+              <span class="font-label text-label-md font-bold text-plum tabular-nums" data-design-text-token="label-md">Rp22.000</span>
+              <button type="button" data-add-item="Kopi Susu Gula Aren" data-add-price="22000" aria-label="Tambah Kopi Susu Gula Aren ke keranjang" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-forest text-on-forest transition-transform duration-state-change hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 2: Matcha Oat Latte -->
+          <article data-product-card data-price="28000" data-category="Non-Kopi" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-oat text-on-oat rounded-md p-md flex flex-col justify-between gap-md h-full">
+            <div class="flex flex-col gap-md">
+              <div class="relative aspect-[4/5] w-full rounded-md overflow-hidden bg-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC-5mGGVqwSu4nxV4wfuEHPp9HUc-vS5_fq9DA0nRp--J_4j1G66PHu62LxUehwDAdS33uU6f3w4G_BKP-wG8cGBAs4y3dJmetWgT6IX9ZzUdJTuQ-PAO-nZOxbFuvDQDKIJHheX5ha0eJFSl1WbpR-1QhRJjUwDA9ToqA_S9rvl6FA7XdQKcGPITZ7KmK-RAnEtIYqiUWYaNchl_WQ0375JjfMKXGRgBHTea45txTxw9Omj9Gy5YhFwg" alt="Matcha Oat Latte" class="w-full h-full object-cover">
+                <div class="absolute top-0 left-0 bg-oat pr-sm pb-xs rounded-br-md">
+                  <span class="inline-block px-sm py-xs rounded-full bg-plum text-on-plum font-label text-label-sm uppercase" data-design-text-token="label-sm">Vegan</span>
+                </div>
+              </div>
+              <div class="px-xs flex flex-col gap-xs">
+                <span class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">Non-Kopi</span>
+                <h3 class="font-body text-body-md font-bold text-plum leading-snug line-clamp-2" data-design-text-token="body-md">Matcha Oat Latte</h3>
+              </div>
+            </div>
+            <footer class="px-xs pt-xs flex items-center justify-between gap-xs">
+              <span class="font-label text-label-md font-bold text-plum tabular-nums" data-design-text-token="label-md">Rp28.000</span>
+              <button type="button" data-add-item="Matcha Oat Latte" data-add-price="28000" aria-label="Tambah Matcha Oat Latte ke keranjang" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-forest text-on-forest transition-transform duration-state-change hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 3: Nasi Ayam Sambal Matah -->
+          <article data-product-card data-price="34000" data-category="Makanan Berat" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-oat text-on-oat rounded-md p-md flex flex-col justify-between gap-md h-full">
+            <div class="flex flex-col gap-md">
+              <div class="relative aspect-[4/5] w-full rounded-md overflow-hidden bg-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsTlsnurpWovCODv-uajT69nFFFq5Jd9N7H90XZ26honuhiCaACBge64Ip2qcm3N1GZItSPx7MsbPr1fHZaU-f0BNTr-i36LSbNLmMsbGocKJSwu0YoavIAKlWafmFS5AN3LC1JW-Dhra_2Tlc2_eVBLQJKcr49Rg5z-HBKhg11cKjQ_WJNvftjsquuwgzH59YhlUNIEIbyzjYEB-qzRXaOspstOGlsW2uV6UNcwubjvSqkPA9Wbg" alt="Nasi Ayam Sambal Matah" class="w-full h-full object-cover">
+                <div class="absolute top-0 left-0 bg-oat pr-sm pb-xs rounded-br-md">
+                  <span class="inline-block px-sm py-xs rounded-full bg-plum text-on-plum font-label text-label-sm uppercase" data-design-text-token="label-sm">Pedas</span>
+                </div>
+              </div>
+              <div class="px-xs flex flex-col gap-xs">
+                <span class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">Makanan Berat</span>
+                <h3 class="font-body text-body-md font-bold text-plum leading-snug line-clamp-2" data-design-text-token="body-md">Nasi Ayam Sambal Matah</h3>
+              </div>
+            </div>
+            <footer class="px-xs pt-xs flex items-center justify-between gap-xs">
+              <span class="font-label text-label-md font-bold text-plum tabular-nums" data-design-text-token="label-md">Rp34.000</span>
+              <button type="button" data-add-item="Nasi Ayam Sambal Matah" data-add-price="34000" aria-label="Tambah Nasi Ayam Sambal Matah ke keranjang" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-forest text-on-forest transition-transform duration-state-change hover:opacity-90 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 4: Pain au Chocolat (SOLD OUT / HABIS) -->
+          <article data-product-card data-price="19000" data-category="Camilan" data-sold-out="true" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-oat text-on-oat rounded-md p-md flex flex-col justify-between gap-md h-full">
+            <div class="flex flex-col gap-md">
+              <div class="relative aspect-[4/5] w-full rounded-md overflow-hidden bg-cream">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDI9TGxBlbDcV3eGqEwDM0yaviHTAc7twC5fHxQ6MGXW8BcJKIH-vhaAaefKKigwO-eF5SHNQUsI1TydJ_FTWiyMgDAxrNLcz1g7ovI-p99jokXHSCskRDz5mj9SYqb8AjwyDuOO5Q70YBZAe7VeyFIxCMTjLwmlhHbe8JwvkeHvl0hJZjGJWJJ0x2VClL-sMV6CaphjxRLM2abNb6i1SjHq2-YhgN9Piyw-3OAgF_Q5MA0WVKGZRVF4PwpeI4" alt="Pain au Chocolat" class="w-full h-full object-cover opacity-45 grayscale">
+                <div class="absolute top-0 left-0 bg-oat pr-sm pb-xs rounded-br-md">
+                  <!-- COMPONENT: badge-status-habis -->
+                  <span data-component-id="badge-status-habis" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center justify-center px-sm py-xs rounded-full bg-danger text-on-danger font-label text-label-sm uppercase">
+                    <span data-design-text-token="label-sm">Habis</span>
+                  </span>
+                </div>
+              </div>
+              <div class="px-xs flex flex-col gap-xs">
+                <span class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">Camilan</span>
+                <h3 class="font-body text-body-md font-bold text-muted leading-snug line-clamp-2" data-design-text-token="body-md">Pain au Chocolat</h3>
+              </div>
+            </div>
+            <footer class="px-xs pt-xs flex items-center justify-between gap-xs">
+              <span class="font-label text-label-md font-bold text-muted tabular-nums" data-design-text-token="label-md">Rp19.000</span>
+              <!-- COMPONENT: button-icon-disabled -->
+              <button data-component-id="button-icon-disabled" data-component-type="button" data-component-variant="icon" type="button" disabled aria-label="Pain au Chocolat habis" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-cream text-muted cursor-not-allowed">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">block</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. BUDGET PICKER -->
+      <section aria-labelledby="budget-heading" class="w-full bg-oat py-2xl">
+        <div class="max-w-[1200px] mx-auto px-xl flex flex-wrap items-center justify-between gap-lg">
+          <h2 id="budget-heading" class="font-headline text-headline-md uppercase text-plum" data-design-text-token="headline-md">
+            Budget lo berapa?
+          </h2>
+          <div class="flex flex-wrap items-center gap-sm" role="group" aria-label="Filter budget">
+            <!-- COMPONENT: chip-action -->
+            <button data-budget="20000" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="budget-chip inline-flex items-center justify-center gap-xs min-h-[44px] px-lg py-sm rounded-full bg-cream text-on-cream border border-plum/15 font-label text-label-md transition-colors duration-state-change hover:bg-latte/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+              <span data-design-text-token="label-md">≤ Rp20k</span>
+            </button>
+
+            <button data-budget="35000" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="budget-chip inline-flex items-center justify-center gap-xs min-h-[44px] px-lg py-sm rounded-full bg-cream text-on-cream border border-plum/15 font-label text-label-md transition-colors duration-state-change hover:bg-latte/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+              <span data-design-text-token="label-md">≤ Rp35k</span>
+            </button>
+
+            <button data-budget="50000" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="budget-chip inline-flex items-center justify-center gap-xs min-h-[44px] px-lg py-sm rounded-full bg-cream text-on-cream border border-plum/15 font-label text-label-md transition-colors duration-state-change hover:bg-latte/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+              <span data-design-text-token="label-md">≤ Rp50k</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. DARK PLUM SECTION: RACIK SESUAI SELERA (2-COLUMN LAYOUT) -->
+      <section aria-labelledby="custom-heading" class="w-full max-w-[1200px] mx-auto px-xl">
+        <div class="rounded-xl bg-plum text-on-plum p-2xl grid grid-cols-12 gap-2xl items-center">
+          <div class="col-span-7 flex flex-col gap-xl">
+            <div class="flex items-center justify-between gap-md">
+              <h2 id="custom-heading" class="font-headline text-headline-lg uppercase text-sage" data-design-text-token="headline-lg">
+                RACIK SESUAI SELERA
+              </h2>
+              <!-- Original thin-line donut SVG doodle -->
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#96C7A9" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" class="shrink-0">
+                <circle cx="18" cy="18" r="13"></circle>
+                <circle cx="18" cy="18" r="4.5"></circle>
+                <path d="M7 15c2.5 1.5 4.5-1 7 0s3.5 2 6 1 3.5-2 6.5-1"></path>
+                <path d="M13 10l1.5 1M23 11l-1 1.5M12 24l1-1.5"></path>
+              </svg>
+            </div>
+
+            <div class="flex flex-col divide-y divide-cream/15">
+              <div class="py-lg first:pt-0 flex flex-col gap-xs">
+                <h3 class="font-headline text-headline-md uppercase text-cream" data-design-text-token="headline-md">Ukuran</h3>
+                <p class="font-body text-body-md text-cream/85" data-design-text-token="body-md">Regular 350ml atau Large 500ml sesuai porsi ngopi lo.</p>
+              </div>
+              <div class="py-lg flex flex-col gap-xs">
+                <h3 class="font-headline text-headline-md uppercase text-cream" data-design-text-token="headline-md">Suhu</h3>
+                <p class="font-body text-body-md text-cream/85" data-design-text-token="body-md">Hot buat yang butuh hangat, atau Iced biar makin seger.</p>
+              </div>
+              <div class="py-lg flex flex-col gap-xs">
+                <h3 class="font-headline text-headline-md uppercase text-cream" data-design-text-token="headline-md">Level Gula &amp; Es</h3>
+                <p class="font-body text-body-md text-cream/85" data-design-text-token="body-md">Gula 0%–100% dan es Less, Normal, atau Extra.</p>
+              </div>
+              <div class="py-lg last:pb-0 flex flex-col gap-xs">
+                <h3 class="font-headline text-headline-md uppercase text-cream" data-design-text-token="headline-md">Topping</h3>
+                <p class="font-body text-body-md text-cream/85" data-design-text-token="body-md">Tambah Oat Milk, Espresso Shot, atau Boba Aren (maks. 3).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-5">
+            <div class="relative rounded-lg overflow-hidden bg-cream/10">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBToJHRHlmOYUEGtqMyykL3jh4W0IR-tnNDc_KNOH_lk-28AifBaUWDwf-RvojT6Cx0S6kBplgTTNzEq4Kd8wyVLNN_d8M0rexBbGv8DHgoGi92T51zt2fKgaFas5BdHiCZgqylCvDArUfSMv9qVKghjyfmvKGYnn84S9KAO7E08Ps1Mb472sG8ibzTcPke767IijptLSBOuQJFJQ7FcuYDKRWi8RmJ1ZDGoXpax-gTgJ3FBHI5VBN1qjoe" alt="Barista menuang susu oat ke es kopi racikan StreetCoffee" class="w-full aspect-[3/4] object-cover block">
+              <div class="absolute bottom-0 right-0 bg-plum pt-sm pl-md rounded-tl-md">
+                <span class="font-label text-label-sm uppercase text-sage" data-design-text-token="label-sm">Custom 100%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FOREST SECTION: PESAN DALAM 3 LANGKAH + LIVE ORDER STATUS PREVIEW -->
+      <section aria-labelledby="steps-heading" class="w-full max-w-[1200px] mx-auto px-xl">
+        <div class="rounded-xl bg-forest text-on-forest p-2xl flex flex-col gap-xl">
+          <h2 id="steps-heading" class="font-headline text-headline-lg uppercase text-sage text-balance" data-design-text-token="headline-lg">
+            PESAN DALAM 3 LANGKAH
+          </h2>
+
+          <ol class="grid grid-cols-3 gap-xl">
+            <li class="flex items-start gap-md">
+              <span class="material-symbols-outlined text-[24px] text-cream shrink-0 mt-xs" aria-hidden="true">person_edit</span>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-headline text-headline-md uppercase text-cream" data-design-text-token="headline-md">Isi Data</h3>
+                <p class="font-body text-body-md text-cream/90" data-design-text-token="body-md">Tulis nama, nomor WhatsApp, dan pilih Pickup atau Dine-in.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-md">
+              <span class="material-symbols-outlined text-[24px] text-cream shrink-0 mt-xs" aria-hidden="true">qr_code_2</span>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-headline text-headline-md uppercase text-cream" data-design-text-token="headline-md">Pilih Pembayaran</h3>
+                <p class="font-body text-body-md text-cream/90" data-design-text-token="body-md">Bayar cepat pakai QRIS atau langsung di kasir.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-md">
+              <span class="material-symbols-outlined text-[24px] text-cream shrink-0 mt-xs" aria-hidden="true">verified</span>
+              <div class="flex flex-col gap-xs">
+                <h3 class="font-headline text-headline-md uppercase text-cream" data-design-text-token="headline-md">Review &amp; Bayar</h3>
+                <p class="font-body text-body-md text-cream/90" data-design-text-token="body-md">Cek ulang varian dan total, lalu langsung diproses bar.</p>
+              </div>
+            </li>
+          </ol>
+
+          <!-- Live Order Status Preview -->
+          <div class="bg-cream text-plum rounded-md p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm border-b border-plum/10 pb-sm">
+              <span class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">Live Status · #SC-104</span>
+              <span class="font-label text-label-sm uppercase text-forest font-bold" data-design-text-token="label-sm">Pickup</span>
+            </div>
+
+            <ul class="grid grid-cols-3 gap-lg" aria-label="Pratinjau status pesanan">
+              <li class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-forest" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-md font-bold text-plum" data-design-text-token="body-md">Pesanan masuk</span>
+              </li>
+              <li class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-forest" aria-hidden="true">coffee_maker</span>
+                <span class="font-body text-body-md font-bold text-forest" data-design-text-token="body-md">Lagi diracik</span>
+              </li>
+              <li class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">radio_button_unchecked</span>
+                <span class="font-body text-body-md text-muted" data-design-text-token="body-md">Siap diambil</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. LATTE CTA BAND -->
+      <section aria-labelledby="cta-heading" class="w-full max-w-[1200px] mx-auto px-xl">
+        <div class="rounded-xl bg-latte text-on-latte p-2xl flex items-center justify-between gap-xl">
+          <div class="flex items-center gap-lg">
+            <!-- Original thin-line coffee cup doodle -->
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3A2A2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
+              <path d="M5 9h11v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V9Z"></path>
+              <path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"></path>
+              <path d="M8 5c0-1 .8-1.5.8-2.5M12 5c0-1 .8-1.5.8-2.5"></path>
+            </svg>
+            <h2 id="cta-heading" class="font-headline text-headline-lg uppercase text-plum text-balance" data-design-text-token="headline-lg">
+              Udah laper? Gas pesan sekarang.
+            </h2>
+          </div>
+
+          <a href="#paling-dicari" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[48px] px-xl py-md rounded bg-forest text-on-forest font-label text-label-md uppercase tracking-wider shrink-0 transition-colors duration-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+            <span data-design-text-token="label-md">Lihat Menu</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 9. PLUM FOOTER -->
+    <footer class="mt-section bg-plum text-on-plum py-2xl">
+      <div class="max-w-[1200px] mx-auto px-xl flex flex-col gap-xl">
+        <div class="grid grid-cols-12 gap-xl">
+          <div class="col-span-5 flex flex-col gap-xs">
+            <span class="font-headline text-headline-md uppercase text-cream" data-design-text-token="headline-md">StreetCoffee</span>
+            <p class="font-body text-body-md text-cream/80 max-w-prose" data-design-text-token="body-md">
+              Ngopi sesuai mood, jajan sesuai budget. Pickup &amp; dine-in only.
+            </p>
+          </div>
+
+          <div class="col-span-7 grid grid-cols-3 gap-lg font-label text-label-sm text-cream/85">
+            <div>
+              <span class="uppercase text-sage block mb-xs" data-design-text-token="label-sm">Alamat Outlet</span>
+              <p data-design-text-token="label-sm">Jl. Contoh Kopi No. 12, Kebayoran Baru, Jakarta Selatan</p>
+            </div>
+            <div>
+              <span class="uppercase text-sage block mb-xs" data-design-text-token="label-sm">Jam Buka</span>
+              <p data-design-text-token="label-sm">Senin – Minggu · 08:00 – 22:00 WIB</p>
+            </div>
+            <div>
+              <span class="uppercase text-sage block mb-xs" data-design-text-token="label-sm">Kontak</span>
+              <p data-design-text-token="label-sm">halo@streetcoffee.example · 0812-0000-0000</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-md border-t border-cream/15 flex items-center justify-between gap-md">
+          <span class="font-label text-label-sm text-cream/70" data-design-text-token="label-sm">© 2026 StreetCoffee</span>
+          <div class="flex items-center gap-sm">
+            <a href="#top" class="inline-flex items-center min-h-[44px] px-sm font-label text-label-sm uppercase text-cream hover:text-sage transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Instagram</span>
+            </a>
+            <a href="#top" class="inline-flex items-center min-h-[44px] px-sm font-label text-label-sm uppercase text-cream hover:text-sage transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">TikTok</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var cartCount = 2;
+      var cartTotal = 50000;
+      var activeBudget = null;
+
+      var headerCartCount = document.getElementById('header-cart-count');
+      var headerCartTotal = document.getElementById('header-cart-total');
+      var headerCartBtn = document.getElementById('header-cart-btn');
+      var filterStatus = document.getElementById('filter-status-text');
+
+      function formatRupiah(num) {
+        return 'Rp' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function updateCartUI() {
+        if (headerCartCount) {
+          headerCartCount.querySelector('span').textContent = String(cartCount);
+        }
+        if (headerCartTotal) {
+          headerCartTotal.textContent = '· ' + formatRupiah(cartTotal);
+        }
+        if (headerCartBtn) {
+          headerCartBtn.setAttribute('aria-label', 'Lihat Keranjang, ' + cartCount + ' item, ' + formatRupiah(cartTotal));
+        }
+      }
+
+      document.querySelectorAll('[data-add-item]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var price = parseInt(btn.getAttribute('data-add-price'), 10) || 0;
+          cartCount += 1;
+          cartTotal += price;
+          updateCartUI();
+        });
+      });
+
+      var budgetChips = document.querySelectorAll('.budget-chip');
+      var productCards = document.querySelectorAll('[data-product-card]');
+
+      budgetChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var val = parseInt(chip.getAttribute('data-budget'), 10);
+          var isSame = activeBudget === val;
+          activeBudget = isSame ? null : val;
+
+          budgetChips.forEach(function (c) {
+            var cVal = parseInt(c.getAttribute('data-budget'), 10);
+            var selected = activeBudget === cVal;
+            c.setAttribute('aria-pressed', selected ? 'true' : 'false');
+            if (selected) {
+              c.classList.remove('bg-cream', 'text-on-cream', 'border', 'border-plum/15');
+              c.classList.add('bg-forest', 'text-on-forest');
+            } else {
+              c.classList.remove('bg-forest', 'text-on-forest');
+              c.classList.add('bg-cream', 'text-on-cream', 'border', 'border-plum/15');
+            }
+          });
+
+          var visibleCount = 0;
+          productCards.forEach(function (card) {
+            var price = parseInt(card.getAttribute('data-price'), 10) || 0;
+            if (!activeBudget || price <= activeBudget) {
+              card.classList.remove('hidden');
+              visibleCount += 1;
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+
+          if (filterStatus) {
+            filterStatus.textContent = visibleCount + ' Menu';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
