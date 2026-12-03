@@ -18,7 +18,9 @@ export interface PersistedStore {
   adminCredential?: AdminCredential;
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = process.env.VERCEL
+  ? path.join('/tmp', 'streetcoffee-data')
+  : path.resolve(process.cwd(), 'data');
 const STORE_FILE = path.join(DATA_DIR, 'store.json');
 
 function createSeedOrders(): OrderRecord[] {
