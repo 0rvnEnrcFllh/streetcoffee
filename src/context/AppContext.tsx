@@ -5,6 +5,7 @@ import {
   getDefaultVariant,
 } from '../shared/pricing';
 import { INITIAL_PRODUCTS, INITIAL_SETTINGS, INITIAL_TOPPINGS } from '../shared/seed';
+import { scrollToElement, scrollToTop } from '../lib/smoothScroll';
 import type {
   CartItem,
   OrderMethod,
@@ -54,7 +55,7 @@ interface AppContextValue {
   refreshCatalog: () => Promise<void>;
   pathname: string;
   search: string;
-  navigate: (to: string, opts?: { replace?: boolean }) => void;
+  navigate: (to: string, opts?: { replace?: boolean; scroll?: boolean }) => void;
   cart: CartItem[];
   cartSummary: ReturnType<typeof calculateCartBreakdown>;
   addToCart: (input: {
@@ -119,7 +120,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [checkoutDraft, setCheckoutDraft] = useState<CheckoutDraft>(loadCheckoutDraft);
   const [activeOrderToken, setActiveOrderTokenState] = useState<string | null>(() => {
     try {
-      return localStorage.getItem(ACTIVE_ORDER_KEY);
+      const val = localStorage.getItem(ACTIVE_ORDER_KEY);
+      // ponytail: reset stale order tokens from seed demo, upgrade via real order creation.
+      if (val === 'SC-0142') {
+        localStorage.removeItem(ACTIVE_ORDER_KEY);
+        return null;
+      }
+      return val;
     } catch {
       return null;
     }
@@ -191,7 +198,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const navigate = useCallback((to: string, opts?: { replace?: boolean }) => {
+  const navigate = useCallback((to: string, opts?: { replace?: boolean; scroll?: boolean }) => {
     const url = new URL(to, window.location.origin);
     if (opts?.replace) {
       window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
@@ -200,15 +207,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
     setPathname(url.pathname);
     setSearch(url.search);
+    if (opts?.scroll === false) return;
     if (url.hash) {
       const el = document.getElementById(url.hash.slice(1));
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-    } else {
-      window.scrollTo({ top: 0 });
+      if (el) scrollToElement(el);
+      return;
     }
+    scrollToTop();
   }, []);
 
   const dismissToast = useCallback(() => {

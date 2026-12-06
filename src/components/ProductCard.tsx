@@ -16,12 +16,12 @@ export function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <article className="bg-oat text-on-oat rounded-md p-md flex flex-col justify-between gap-md h-full transition-transform duration-150 hover:-translate-y-0.5">
+    <article className="bg-white text-on-oat rounded-lg p-md flex flex-col justify-between gap-md h-full border border-[#E2D8C8] shadow-[0_2px_8px_rgba(44,33,27,0.08)]">
       <div className="flex flex-col gap-md">
         <a
           href={`/menu/${product.slug}`}
           onClick={openDetail}
-          className="relative aspect-[4/5] w-full rounded-md overflow-hidden bg-cream block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
+          className="relative aspect-[4/5] w-full rounded-lg overflow-hidden bg-oat block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
         >
           <ResilientImage
             src={product.image}
@@ -95,9 +95,9 @@ export function ProductCard({ product }: { product: Product }) {
             disabled={!settings.isOpen}
             onClick={() => addOneTap(product)}
             aria-label={`Tambah ${product.name} ke keranjang`}
-            className={`inline-flex items-center justify-center w-[44px] h-[44px] rounded-full shrink-0 transition-transform duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum ${
+            className={`inline-flex items-center justify-center w-[44px] h-[44px] rounded-full shrink-0 transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest ${
               settings.isOpen
-                ? 'bg-forest text-on-forest hover:opacity-90 active:scale-95'
+                ? 'bg-forest text-on-forest hover:bg-[#173F35] active:bg-[#173F35]'
                 : 'bg-cream text-muted cursor-not-allowed'
             }`}
           >

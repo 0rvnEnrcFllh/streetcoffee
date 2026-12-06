@@ -8,7 +8,7 @@ export function Header() {
   const isCart = pathname === '/cart';
 
   return (
-    <header className="sticky top-0 z-30 bg-cream border-b border-plum/10">
+    <header className="sticky top-0 z-30 bg-cream/95 border-b border-plum/10 backdrop-blur-sm">
       <div className="max-w-[1200px] mx-auto px-lg md:px-xl py-sm md:py-md flex items-center justify-between gap-md md:gap-lg">
         <a
           href="/"
@@ -16,7 +16,7 @@ export function Header() {
             e.preventDefault();
             navigate('/');
           }}
-          className="inline-flex items-center min-h-[44px] font-headline text-headline-md uppercase tracking-tight text-plum whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
+          className="inline-flex items-center min-h-[44px] font-headline text-headline-md text-plum whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
         >
           StreetCoffee
         </a>

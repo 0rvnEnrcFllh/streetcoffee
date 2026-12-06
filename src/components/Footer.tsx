@@ -5,7 +5,7 @@ export function Footer() {
   const { settings, navigate } = useApp();
 
   return (
-    <footer className="mt-auto bg-plum text-on-plum py-2xl">
+    <footer className="mt-auto bg-forest text-on-forest py-2xl">
       <div className="max-w-[1200px] mx-auto px-lg md:px-xl flex flex-col gap-xl">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-xl">
           <div className="md:col-span-5 flex flex-col gap-xs">
@@ -49,10 +49,10 @@ export function Footer() {
               Katalog
             </a>
             <a
-              href="/order/SC-0142"
+              href="/order"
               onClick={(e) => {
                 e.preventDefault();
-                navigate('/order/SC-0142');
+                navigate('/order');
               }}
               className="inline-flex items-center min-h-[44px] px-sm font-label text-label-sm uppercase text-cream hover:text-sage transition-colors duration-150"
             >

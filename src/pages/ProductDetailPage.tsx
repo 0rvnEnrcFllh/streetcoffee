@@ -250,7 +250,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="w-full max-w-[1200px] mx-auto px-lg md:px-xl pt-xl pb-24 lg:pb-section flex flex-col gap-xl">
+    <div className="w-full max-w-[1200px] mx-auto px-lg md:px-xl pt-xl pb-40 lg:pb-section flex flex-col gap-xl">
       <div>
         <a
           href="/menu"
@@ -614,8 +614,8 @@ export function ProductDetailPage({ slug }: { slug: string }) {
             </span>
           </div>
 
-          {/* Desktop Stepper + CTA */}
-          <div className="flex items-center gap-lg pt-sm">
+          {/* Quantity and add-to-cart controls. Desktop stays in flow; mobile gets a fixed checkout bar below. */}
+          <div className="hidden sm:flex items-center gap-lg pt-sm">
             <div className="flex items-center gap-md bg-oat rounded-md px-md py-xs">
               <button
                 type="button"
@@ -659,6 +659,46 @@ export function ProductDetailPage({ slug }: { slug: string }) {
                 : `Masukin Keranjang · ${formatRupiah(liveTotal)}`}
             </button>
           </div>
+        </div>
+      </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#E2D8C8] bg-cream/95 p-md pb-[calc(env(safe-area-inset-bottom)+12px)] backdrop-blur-sm sm:hidden">
+        <div className="mx-auto flex max-w-[1200px] items-center gap-sm">
+          <div className="flex shrink-0 items-center rounded-full border border-[#E2D8C8] bg-white">
+            <button
+              type="button"
+              onClick={() => setQty((q) => Math.max(1, q - 1))}
+              aria-label="Kurangi jumlah"
+              className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full text-plum hover:bg-oat active:bg-oat"
+            >
+              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+            </button>
+            <span className="min-w-5 text-center font-label text-label-sm font-bold text-plum tabular-nums">{qty}</span>
+            <button
+              type="button"
+              onClick={() => setQty((q) => Math.min(20, q + 1))}
+              aria-label="Tambah jumlah"
+              className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full text-plum hover:bg-oat active:bg-oat"
+            >
+              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            </button>
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="font-label text-label-sm font-semibold text-muted">Total</p>
+            <p className="font-body text-body-lg font-bold text-plum tabular-nums">{formatRupiah(liveTotal)}</p>
+          </div>
+          <button
+            type="button"
+            disabled={!settings.isOpen}
+            onClick={handleSubmit}
+            className={`inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-full px-lg font-label text-label-sm font-bold transition-colors duration-150 ${
+              settings.isOpen
+                ? 'bg-forest text-on-forest hover:bg-[#173F35] active:bg-[#173F35]'
+                : 'bg-oat text-muted cursor-not-allowed'
+            }`}
+          >
+            {!settings.isOpen ? 'Outlet tutup' : editingCartItem ? 'Simpan' : 'Tambah'}
+          </button>
         </div>
       </div>
     </div>

@@ -12,7 +12,7 @@
       "basePrice": 22000,
       "image": "/src/assets/images/kopi_susu_street_1796544449355.jpg",
       "isSoldOut": false,
-      "stock": 38,
+      "stock": 37,
       "sortOrder": 1,
       "searchKeywords": "kopi susu gula aren espresso signature best seller",
       "ingredients": [
@@ -691,6 +691,73 @@
   ],
   "orders": [
     {
+      "id": "ord-b07c3a2a-842d-4d08-a21c-e6ab2300b77d",
+      "token": "0144-5f989f5c5d9c",
+      "orderCode": "#SC-0144",
+      "idempotencyKey": "idem-1796557214012-u1lt4km",
+      "customerName": "Budi",
+      "customerPhone": "081234567891",
+      "maskedPhone": "0812••••7891",
+      "method": "Pickup",
+      "paymentMethod": "QRIS",
+      "status": "COMPLETED",
+      "paymentStatus": "PAID",
+      "items": [
+        {
+          "productId": "prod-kopi-susu",
+          "name": "Kopi Susu Street",
+          "category": "Kopi",
+          "image": "/src/assets/images/kopi_susu_street_1796544449355.jpg",
+          "qty": 1,
+          "unitBase": 22000,
+          "unitAddon": 0,
+          "lineTotal": 22000,
+          "variantSummary": "Regular · Iced · 100% gula · Normal es",
+          "note": ""
+        }
+      ],
+      "subtotalMenu": 22000,
+      "subtotalAddon": 0,
+      "serviceFee": 0,
+      "taxRate": 0.1,
+      "tax": 2200,
+      "total": 24200,
+      "qrisExpiresAt": "2026-12-06T11:56:26.971Z",
+      "qrisRef": "QR-0144-6971",
+      "createdAt": "2026-12-06T11:41:26.971Z",
+      "updatedAt": "2026-12-06T11:42:11.600Z",
+      "history": [
+        {
+          "status": "PENDING_PAYMENT",
+          "label": "Menunggu pembayaran",
+          "timestamp": "2026-12-06T11:41:26.971Z",
+          "note": "Menunggu pembayaran QRIS."
+        },
+        {
+          "status": "RECEIVED",
+          "label": "Pesanan masuk",
+          "timestamp": "2026-12-06T11:41:31.553Z",
+          "note": "Pembayaran QRIS terverifikasi."
+        },
+        {
+          "status": "PREPARING",
+          "label": "Lagi diracik",
+          "timestamp": "2026-12-06T11:42:07.639Z"
+        },
+        {
+          "status": "READY",
+          "label": "Siap diambil",
+          "timestamp": "2026-12-06T11:42:10.068Z"
+        },
+        {
+          "status": "COMPLETED",
+          "label": "Selesai. Enjoy!",
+          "timestamp": "2026-12-06T11:42:11.600Z"
+        }
+      ],
+      "estimatedMinutes": 10
+    },
+    {
       "id": "ord-94fbc8b0-7479-4fea-9b8b-3a9815bd086c",
       "token": "0143-1009f023c15d",
       "orderCode": "#SC-0143",
@@ -834,5 +901,5 @@
       }
     ]
   },
-  "nextOrderSeq": 144
+  "nextOrderSeq": 145
 }

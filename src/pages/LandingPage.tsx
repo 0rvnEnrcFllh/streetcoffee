@@ -134,7 +134,7 @@ export function LandingPage() {
                   }`}
                 />
                 <span className="font-label text-label-sm uppercase text-plum">
-                  {settings.isOpen ? 'Buka · 08:00–22:00 WIB' : 'Tutup Sementara'}
+                  {settings.isOpen ? `Buka hari ini: ${settings.openHours}` : 'Tutup sementara'}
                 </span>
               </div>
               <span className="font-label text-label-sm uppercase text-muted">
@@ -143,8 +143,8 @@ export function LandingPage() {
             </div>
 
             <div className="flex flex-col gap-md">
-              <h1 className="font-headline text-display-lg uppercase text-plum text-balance">
-                NGOPI SESUAI MOOD, JAJAN SESUAI BUDGET.
+              <h1 className="font-headline text-display-lg text-plum text-balance">
+                Ngopi sesuai mood, jajan sesuai budget.
               </h1>
               <p className="font-body text-body-lg text-plum text-pretty max-w-prose">
                 Pilih, racik sesuai selera, pantau sampai jadi.
@@ -158,7 +158,7 @@ export function LandingPage() {
                   e.preventDefault();
                   navigate('/menu');
                 }}
-                className="inline-flex items-center justify-center min-h-[48px] px-xl py-md rounded bg-forest text-on-forest font-label text-label-md uppercase tracking-wider transition-colors duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
+                className="inline-flex items-center justify-center min-h-[48px] px-xl py-md rounded-full bg-forest text-on-forest font-label text-label-md font-bold transition-colors duration-150 hover:bg-[#173F35] active:bg-[#173F35] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
               >
                 Gas Pesan
               </a>
@@ -170,6 +170,7 @@ export function LandingPage() {
               <ResilientImage
                 src={HERO_IMAGE}
                 alt="Teman-teman muda menikmati es kopi bersama di StreetCoffee"
+                fetchPriority="high"
                 className="w-full aspect-[4/3] object-cover block"
               />
               <div className="absolute top-0 right-0 bg-cream pl-md pb-sm rounded-bl-lg flex items-center gap-xs">
@@ -437,51 +438,27 @@ export function LandingPage() {
           </ol>
 
           <a
-            href={`/order/${activeOrderToken || 'SC-0142'}`}
+            href="/order"
             onClick={(e) => {
               e.preventDefault();
-              navigate(`/order/${activeOrderToken || 'SC-0142'}`);
+              navigate('/order');
             }}
             className="bg-cream text-plum rounded-md p-lg flex flex-col gap-md hover:bg-oat transition-colors duration-150"
           >
             <div className="flex items-center justify-between gap-sm border-b border-plum/10 pb-sm">
               <span className="font-label text-label-sm uppercase text-muted">
-                Live Status · #SC-0142
+                Live Status
               </span>
               <span className="font-label text-label-sm uppercase text-forest font-bold">
-                Pickup · Lihat Demo →
+                Cek Status Pesanan →
               </span>
             </div>
 
-            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-md md:gap-lg" aria-label="Pratinjau status pesanan">
-              <li className="flex items-center gap-sm">
-                <span
-                  className="material-symbols-outlined material-symbols-filled text-[20px] text-forest"
-                  aria-hidden="true"
-                >
-                  check_circle
-                </span>
-                <span className="font-body text-body-md font-bold text-plum">Pesanan masuk</span>
-              </li>
-              <li className="flex items-center gap-sm">
-                <span
-                  className="material-symbols-outlined text-[20px] text-forest"
-                  aria-hidden="true"
-                >
-                  coffee_maker
-                </span>
-                <span className="font-body text-body-md font-bold text-forest">Lagi diracik</span>
-              </li>
-              <li className="flex items-center gap-sm">
-                <span
-                  className="material-symbols-outlined text-[20px] text-muted"
-                  aria-hidden="true"
-                >
-                  radio_button_unchecked
-                </span>
-                <span className="font-body text-body-md text-muted">Siap diambil</span>
-              </li>
-            </ul>
+            <div className="py-sm">
+              <p className="font-body text-body-md font-medium text-plum">
+                Masukkan token atau nomor pesanan untuk memantau status racikan secara real-time.
+              </p>
+            </div>
           </a>
         </div>
       </section>

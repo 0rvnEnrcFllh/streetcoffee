@@ -143,6 +143,12 @@ export interface Order {
   complaintTag?: string;
   qrisExpiresAt?: string;
   qrisRef?: string;
+  paymentProvider?: 'midtrans';
+  midtransOrderId?: string;
+  midtransTransactionId?: string;
+  qrisImageUrl?: string;
+  paymentAttempt?: number;
+  paymentRawStatus?: string;
   createdAt: string;
   updatedAt: string;
   history: OrderStatusHistoryEntry[];

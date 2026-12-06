@@ -335,7 +335,7 @@ export const INITIAL_PRODUCTS: Product[] = [
 
 export const INITIAL_SETTINGS: OutletSettings = {
   name: 'StreetCoffee',
-  isOpen: true,
+  isOpen: true, // ponytail: forced open for simulation, upgrades via admin toggle.
   closedMessage: 'Outlet lagi tutup sebentar. Buka lagi besok jam 08:00 WIB!',
   openHours: 'Senin – Minggu · 08:00 – 22:00 WIB',
   address: 'Jl. Contoh Kopi No. 12, Kebayoran Baru, Jakarta Selatan',
@@ -354,66 +354,4 @@ export const INITIAL_SETTINGS: OutletSettings = {
   ],
 };
 
-export const INITIAL_ORDERS: Order[] = [
-  {
-    id: 'ord-demo-0142',
-    token: 'SC-0142',
-    orderCode: '#SC-0142',
-    idempotencyKey: 'seed-demo-0142',
-    customerName: 'Raka Pratama',
-    customerPhone: '081234567890',
-    maskedPhone: '0812••••7890',
-    method: 'Pickup',
-    paymentMethod: 'QRIS',
-    status: 'PREPARING',
-    paymentStatus: 'PAID',
-    items: [
-      {
-        productId: 'prod-kopi-susu',
-        name: 'Kopi Susu Street',
-        category: 'Kopi',
-        image: INITIAL_PRODUCTS[0].image,
-        qty: 2,
-        unitBase: 27000,
-        unitAddon: 6000,
-        lineTotal: 66000,
-        variantSummary: 'Large · Iced · 50% gula · Boba',
-        note: '',
-      },
-      {
-        productId: 'prod-kentang-herb',
-        name: 'Kentang Goreng Herb',
-        category: 'Camilan',
-        image: INITIAL_PRODUCTS[6].image,
-        qty: 1,
-        unitBase: 18000,
-        unitAddon: 0,
-        lineTotal: 18000,
-        variantSummary: 'Regular',
-        note: '',
-      },
-    ],
-    subtotalMenu: 72000,
-    subtotalAddon: 12000,
-    serviceFee: 0,
-    taxRate: 0.1,
-    tax: 8400,
-    total: 92400,
-    estimatedMinutes: 8,
-    createdAt: new Date(Date.now() - 6 * 60 * 1000).toISOString(),
-    updatedAt: new Date(Date.now() - 60 * 1000).toISOString(),
-    history: [
-      {
-        status: 'RECEIVED',
-        label: 'Pesanan masuk',
-        timestamp: new Date(Date.now() - 6 * 60 * 1000).toISOString(),
-      },
-      {
-        status: 'PREPARING',
-        label: 'Lagi diracik',
-        timestamp: new Date(Date.now() - 2 * 60 * 1000).toISOString(),
-        note: 'Barista lagi nyiapin kopi dan camilan lo.',
-      },
-    ],
-  },
-];
+export const INITIAL_ORDERS: Order[] = [];

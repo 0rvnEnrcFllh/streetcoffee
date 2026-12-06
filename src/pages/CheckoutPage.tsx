@@ -123,9 +123,13 @@ export function CheckoutPage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setErrors({
-          submit: data.error || 'Gagal membuat pesanan. Cek koneksi atau stok menu lo.',
-        });
+        // Specific error handling for gateway failures
+        let message = data.error || 'Gagal membuat pesanan. Cek koneksi atau stok menu lo.';
+        if (res.status === 502) {
+          message =
+            'Pembayaran QRIS lagi gangguan. Coba lagi sebentar atau pilih Bayar di Kasir.';
+        }
+        setErrors({ submit: message });
         setSubmitting(false);
         return;
       }
@@ -204,7 +208,7 @@ export function CheckoutPage() {
           {step === 1 && (
             <section
               aria-labelledby="step1-heading"
-              className="bg-oat rounded-xl p-xl flex flex-col gap-lg"
+              className="bg-oat rounded-xl p-xl flex flex-col gap-lg step-panel-in"
             >
               <h2 id="step1-heading" className="font-headline text-headline-lg uppercase text-plum">
                 DATA &amp; PENGAMBILAN
@@ -382,7 +386,7 @@ export function CheckoutPage() {
           )}
 
           {step === 2 && (
-            <section aria-labelledby="step2-heading" className="flex flex-col gap-lg">
+            <section aria-labelledby="step2-heading" className="flex flex-col gap-lg step-panel-in">
               <h2 id="step2-heading" className="font-headline text-headline-lg uppercase text-plum">
                 PILIH PEMBAYARAN
               </h2>
@@ -465,7 +469,7 @@ export function CheckoutPage() {
           )}
 
           {step === 3 && (
-            <div className="flex flex-col gap-lg">
+            <div className="flex flex-col gap-lg step-panel-in">
               {errors.submit && (
                 <div
                   role="alert"

@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 export function CoffeeCupDoodle({
   width = 24,
   height = 24,
-  stroke = '#3A2A2E',
+  stroke = '#2C211B',
   className = '',
 }: {
   width?: number;
@@ -38,7 +38,7 @@ export function CoffeeBeansDoodle({ className = '' }: { className?: string }) {
       height="28"
       viewBox="0 0 28 28"
       fill="none"
-      stroke="#3A2A2E"
+      stroke="#2C211B"
       strokeWidth="1.5"
       strokeLinecap="round"
       aria-hidden="true"
@@ -80,7 +80,7 @@ export function EmptyCartCupDoodle() {
       height="56"
       viewBox="0 0 64 64"
       fill="none"
-      stroke="#3A2A2E"
+      stroke="#2C211B"
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -109,7 +109,7 @@ export function CupSizeComparison({
           height="44"
           viewBox="0 0 32 44"
           fill="none"
-          stroke="#3A2A2E"
+          stroke="#2C211B"
           strokeWidth="1.5"
           aria-hidden="true"
         >
@@ -152,32 +152,32 @@ export function QrisCodeSvg({ refId = 'SC-QR' }: { refId?: string }) {
       aria-label={`QR Code Pembayaran StreetCoffee ${refId}`}
     >
       <rect width="200" height="200" fill="#F9F6EF" />
-      <rect x="12" y="12" width="48" height="48" stroke="#3A2A2E" strokeWidth="8" />
-      <rect x="26" y="26" width="20" height="20" fill="#3A2A2E" />
-      <rect x="140" y="12" width="48" height="48" stroke="#3A2A2E" strokeWidth="8" />
-      <rect x="154" y="26" width="20" height="20" fill="#3A2A2E" />
-      <rect x="12" y="140" width="48" height="48" stroke="#3A2A2E" strokeWidth="8" />
-      <rect x="26" y="154" width="20" height="20" fill="#3A2A2E" />
-      <rect x="76" y="16" width="12" height="12" fill="#3A2A2E" />
-      <rect x="100" y="16" width="24" height="12" fill="#3A2A2E" />
-      <rect x="76" y="40" width="24" height="12" fill="#3A2A2E" />
-      <rect x="112" y="40" width="12" height="24" fill="#3A2A2E" />
-      <rect x="16" y="76" width="24" height="12" fill="#3A2A2E" />
-      <rect x="52" y="76" width="12" height="36" fill="#3A2A2E" />
+      <rect x="12" y="12" width="48" height="48" stroke="#2C211B" strokeWidth="8" />
+      <rect x="26" y="26" width="20" height="20" fill="#2C211B" />
+      <rect x="140" y="12" width="48" height="48" stroke="#2C211B" strokeWidth="8" />
+      <rect x="154" y="26" width="20" height="20" fill="#2C211B" />
+      <rect x="12" y="140" width="48" height="48" stroke="#2C211B" strokeWidth="8" />
+      <rect x="26" y="154" width="20" height="20" fill="#2C211B" />
+      <rect x="76" y="16" width="12" height="12" fill="#2C211B" />
+      <rect x="100" y="16" width="24" height="12" fill="#2C211B" />
+      <rect x="76" y="40" width="24" height="12" fill="#2C211B" />
+      <rect x="112" y="40" width="12" height="24" fill="#2C211B" />
+      <rect x="16" y="76" width="24" height="12" fill="#2C211B" />
+      <rect x="52" y="76" width="12" height="36" fill="#2C211B" />
       <rect x="76" y="76" width="36" height="12" fill="#426B55" />
-      <rect x="124" y="76" width="24" height="12" fill="#3A2A2E" />
-      <rect x="160" y="76" width="28" height="12" fill="#3A2A2E" />
-      <rect x="16" y="100" width="24" height="24" fill="#3A2A2E" />
-      <rect x="76" y="100" width="24" height="24" fill="#3A2A2E" />
-      <rect x="112" y="100" width="24" height="12" fill="#3A2A2E" />
-      <rect x="148" y="100" width="12" height="24" fill="#3A2A2E" />
-      <rect x="172" y="100" width="16" height="16" fill="#3A2A2E" />
-      <rect x="76" y="136" width="12" height="24" fill="#3A2A2E" />
-      <rect x="100" y="136" width="36" height="12" fill="#3A2A2E" />
-      <rect x="148" y="136" width="24" height="24" fill="#3A2A2E" />
-      <rect x="88" y="164" width="24" height="24" fill="#3A2A2E" />
-      <rect x="124" y="164" width="12" height="24" fill="#3A2A2E" />
-      <rect x="160" y="172" width="28" height="16" fill="#3A2A2E" />
+      <rect x="124" y="76" width="24" height="12" fill="#2C211B" />
+      <rect x="160" y="76" width="28" height="12" fill="#2C211B" />
+      <rect x="16" y="100" width="24" height="24" fill="#2C211B" />
+      <rect x="76" y="100" width="24" height="24" fill="#2C211B" />
+      <rect x="112" y="100" width="24" height="12" fill="#2C211B" />
+      <rect x="148" y="100" width="12" height="24" fill="#2C211B" />
+      <rect x="172" y="100" width="16" height="16" fill="#2C211B" />
+      <rect x="76" y="136" width="12" height="24" fill="#2C211B" />
+      <rect x="100" y="136" width="36" height="12" fill="#2C211B" />
+      <rect x="148" y="136" width="24" height="24" fill="#2C211B" />
+      <rect x="88" y="164" width="24" height="24" fill="#2C211B" />
+      <rect x="124" y="164" width="12" height="24" fill="#2C211B" />
+      <rect x="160" y="172" width="28" height="16" fill="#2C211B" />
     </svg>
   );
 }
@@ -187,11 +187,13 @@ export function ResilientImage({
   alt,
   className = '',
   loading = 'eager',
+  fetchPriority,
 }: {
   src: string;
   alt: string;
   className?: string;
   loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
 }) {
   const [failed, setFailed] = useState(false);
 
@@ -202,7 +204,7 @@ export function ResilientImage({
         aria-label={alt}
         className={`bg-oat flex flex-col items-center justify-center gap-xs p-md text-plum/60 ${className}`}
       >
-        <CoffeeCupDoodle width={36} height={36} stroke="#3A2A2E" />
+        <CoffeeCupDoodle width={36} height={36} stroke="#2C211B" />
         <span className="font-label text-label-sm uppercase text-center line-clamp-2">{alt}</span>
       </div>
     );
@@ -213,6 +215,7 @@ export function ResilientImage({
       src={src}
       alt={alt}
       loading={loading}
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { QrisCodeSvg } from '../components/Doodles';
 import { useApp } from '../context/AppContext';
 import { formatRupiah } from '../shared/pricing';
 import type { Order, OrderStatus } from '../shared/types';
@@ -15,7 +14,7 @@ function formatTime(iso?: string): string {
 }
 
 export function OrderStatusPage({ token }: { token: string }) {
-  const { navigate, settings, showToast } = useApp();
+  const { navigate, settings, showToast, setActiveOrderToken, activeOrderToken } = useApp();
   const [order, setOrder] = useState<PublicOrder | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -23,7 +22,7 @@ export function OrderStatusPage({ token }: { token: string }) {
   const [lastUpdated, setLastUpdated] = useState<string>('');
   const [countdownSec, setCountdownSec] = useState<number>(0);
   const [qrisFeedback, setQrisFeedback] = useState<string>('');
-  const [outletFeedback, setOutletFeedback] = useState<boolean>(false);
+  const [showOutletPhone, setShowOutletPhone] = useState(false);
   const [paying, setPaying] = useState(false);
 
   const fetchOrder = useCallback(async () => {
@@ -91,6 +90,15 @@ export function OrderStatusPage({ token }: { token: string }) {
     };
   }, [token, fetchOrder]);
 
+  // Clear activeOrderToken when order reaches terminal state
+  useEffect(() => {
+    if (order && (order.status === 'COMPLETED' || order.status === 'CANCELLED' || order.status === 'EXPIRED')) {
+      if (activeOrderToken === token) {
+        setActiveOrderToken(null);
+      }
+    }
+  }, [order?.status, activeOrderToken, token, setActiveOrderToken]);
+
   // Countdown timer for PENDING_PAYMENT
   useEffect(() => {
     if (!order?.qrisExpiresAt || order.status !== 'PENDING_PAYMENT') {
@@ -109,20 +117,22 @@ export function OrderStatusPage({ token }: { token: string }) {
     return () => window.clearInterval(timer);
   }, [order?.qrisExpiresAt, order?.status]);
 
-  const handleSandboxPay = async () => {
+  const handleCheckPayment = async () => {
     if (!order || paying) return;
     setPaying(true);
     setQrisFeedback('');
     try {
-      const res = await fetch(`/api/orders/${encodeURIComponent(order.token)}/pay-sandbox`, {
-        method: 'POST',
-      });
+      const res = await fetch(`/api/orders/${encodeURIComponent(order.token)}`);
       const data = await res.json();
       if (!res.ok) {
-        setQrisFeedback(data.error || 'Pembayaran belum berhasil.');
+        setQrisFeedback(data.error || 'Gagal memeriksa status.');
       } else {
         setOrder(data.order);
-        showToast({ message: 'Pembayaran terkonfirmasi! Pesanan masuk antrean bar.' });
+        if (data.order.paymentStatus === 'PAID') {
+          showToast({ message: 'Pembayaran terverifikasi! Pesanan masuk antrean bar.' });
+        } else {
+          setQrisFeedback('Pembayaran belum terverifikasi. Scan QR dan bayar dulu ya.');
+        }
       }
     } catch {
       setQrisFeedback('Koneksi putus. Coba lagi ya.');
@@ -151,23 +161,19 @@ export function OrderStatusPage({ token }: { token: string }) {
   };
 
   const handleDownloadQr = () => {
-    const svgEl = document.getElementById('qris-svg-wrap')?.querySelector('svg');
-    if (!svgEl || !order) {
-      setQrisFeedback('QR siap disimpan ke perangkat lo.');
+    if (!order?.qrisImageUrl) {
+      setQrisFeedback('QR tidak tersedia.');
       return;
     }
-    const serializer = new XMLSerializer();
-    const source = serializer.serializeToString(svgEl);
-    const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.href = url;
+    link.href = order.qrisImageUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
     link.download = `QRIS-${order.orderCode.replace('#', '')}.svg`;
     document.body.appendChild(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
-    setQrisFeedback('QR berhasil diunduh ke perangkat lo.');
+    setQrisFeedback('QR dibuka di tab baru untuk disimpan.');
   };
 
   const handleCopyLink = async () => {
@@ -249,12 +255,24 @@ export function OrderStatusPage({ token }: { token: string }) {
               StreetCoffee · QRIS Dinamis
             </span>
 
-            <div id="qris-svg-wrap" className="bg-cream p-xl rounded-md border border-plum/10">
-              <QrisCodeSvg refId={order.qrisRef || order.orderCode} />
+            <div id="qris-svg-wrap" className="bg-cream p-xl rounded-md border border-plum/10 flex items-center justify-center">
+              {order.qrisImageUrl ? (
+                <img
+                  src={order.qrisImageUrl}
+                  alt="QRIS pembayaran"
+                  className="max-w-[280px] max-h-[280px] w-full h-auto"
+                  loading="eager"
+                />
+              ) : (
+                <div className="flex flex-col items-center gap-sm text-muted">
+                  <span className="material-symbols-outlined text-[48px]">qr_code</span>
+                  <span className="font-label text-label-sm">QR belum tersedia</span>
+                </div>
+              )}
             </div>
 
             <p className="font-body text-body-md text-plum text-pretty max-w-prose">
-              Scan langsung pakai kamera HP atau simpan gambar QR lalu bayar lewat aplikasi e-wallet
+              Scan langsung pakai kamera HP atau buka di tab baru lalu bayar lewat aplikasi e-wallet
               atau m-banking lo.
             </p>
           </section>
@@ -281,11 +299,11 @@ export function OrderStatusPage({ token }: { token: string }) {
             <div className="flex flex-col gap-md">
               <button
                 type="button"
-                onClick={handleSandboxPay}
+                onClick={handleCheckPayment}
                 disabled={paying}
                 className="w-full inline-flex items-center justify-center min-h-[48px] px-xl py-md rounded bg-forest text-on-forest font-label text-label-md uppercase tracking-wider transition-colors duration-150 hover:opacity-90 active:scale-[0.98]"
               >
-                {paying ? 'Memverifikasi...' : 'Cek Status & Konfirmasi Bayar'}
+                {paying ? 'Memeriksa...' : 'Cek Status Pembayaran'}
               </button>
 
               <button
@@ -296,7 +314,7 @@ export function OrderStatusPage({ token }: { token: string }) {
                 <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
                   download
                 </span>
-                <span>Download QR</span>
+                <span>Simpan QR</span>
               </button>
 
               <button
@@ -463,6 +481,30 @@ export function OrderStatusPage({ token }: { token: string }) {
                   : `Tunjukin nomor pesanan ${order.orderCode} di counter pickup ya.`}
               </p>
             </section>
+          ) : isCompleted ? (
+            <section
+              aria-label="Pesanan selesai"
+              className="bg-forest text-on-forest rounded-xl p-xl md:p-2xl flex flex-col gap-md"
+            >
+              <div className="flex items-center justify-between gap-sm">
+                <span className="px-md py-xs rounded-full bg-cream text-plum font-label text-label-sm font-bold uppercase tabular-nums">
+                  {order.orderCode}
+                </span>
+                <span className="font-label text-label-sm text-cream/90">
+                  Terakhir diperbarui {lastUpdated || formatTime(order.updatedAt)}
+                </span>
+              </div>
+
+              <h2 className="font-headline text-headline-lg uppercase text-sage text-balance">
+                Pesanan selesai. Enjoy kopi dan camilan lo! ☕
+              </h2>
+
+              <p className="font-body text-body-lg text-cream">
+                {order.method === 'Dine-in'
+                  ? `Pesanan ${order.orderCode} sudah diantar ke Meja ${order.tableNumber || '-'}.`
+                  : `Pesanan ${order.orderCode} sudah diambil di counter pickup.`}
+              </p>
+            </section>
           ) : isCancelledOrExpired ? (
             <section
               aria-label="Pesanan dibatalkan atau kedaluwarsa"
@@ -495,16 +537,14 @@ export function OrderStatusPage({ token }: { token: string }) {
             >
               <div className="flex items-center justify-between gap-sm">
                 <span className="font-label text-label-sm uppercase text-forest font-bold">
-                  {isCompleted ? 'Pesanan Selesai' : 'Pesanan Aktif'}
+                  Pesanan Aktif
                 </span>
                 <span className="font-label text-label-sm text-muted">
                   Terakhir diperbarui {lastUpdated || formatTime(order.updatedAt)}
                 </span>
               </div>
               <h2 className="font-headline text-headline-lg uppercase text-plum text-balance">
-                {isCompleted
-                  ? 'Selesai. Enjoy kopi dan camilan lo!'
-                  : 'Pesanan masuk! Santai dulu, kita proses.'}
+                Pesanan masuk! Santai dulu, kita proses.
               </h2>
             </section>
           )}
@@ -555,7 +595,7 @@ export function OrderStatusPage({ token }: { token: string }) {
 
                       {isCurrent ? (
                         <div className={`flex-1 ${!isLast ? 'pb-xl' : ''}`}>
-                          <div className="bg-forest text-on-forest rounded-md p-lg flex flex-col gap-xs">
+                          <div className="bg-forest text-on-forest rounded-md p-lg flex flex-col gap-xs step-active-in">
                             <div className="flex items-center justify-between gap-sm">
                               <span className="font-body text-body-lg font-bold text-cream">
                                 {st.title}
@@ -663,16 +703,16 @@ export function OrderStatusPage({ token }: { token: string }) {
 
           <button
             type="button"
-            onClick={() => setOutletFeedback(true)}
+            onClick={() => setShowOutletPhone(!showOutletPhone)}
             className="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded bg-cream text-plum border border-plum/15 font-label text-label-md uppercase tracking-wider hover:bg-latte/40 transition-colors duration-150"
           >
             <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
               chat
             </span>
-            <span>Hubungi Outlet</span>
+            <span>{showOutletPhone ? 'Sembunyikan Nomor' : 'Hubungi Outlet'}</span>
           </button>
 
-          {outletFeedback && (
+          {showOutletPhone && (
             <p role="status" className="text-center font-label text-label-sm text-forest">
               Kasir Outlet Kebayoran Baru: {settings.phone} (WhatsApp / Telepon).
             </p>

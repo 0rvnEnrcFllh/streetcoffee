@@ -1,7 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Flip } from '../lib/flip';
 import { CoffeeCupDoodle } from '../components/Doodles';
 import { ProductCard } from '../components/ProductCard';
 import { useApp } from '../context/AppContext';
+import { prefersReducedMotion } from '../lib/smoothScroll';
 import { filterProducts } from '../shared/pricing';
 
 const CATEGORIES = ['Semua', 'Kopi', 'Non-Kopi', 'Makanan Berat', 'Camilan'] as const;
@@ -27,6 +29,16 @@ export function MenuCatalogPage() {
   const [debouncedQuery, setDebouncedQuery] = useState<string>(
     () => initialParams.get('q') || ''
   );
+
+  const gridRef = useRef<HTMLDivElement>(null);
+  const flipState = useRef<ReturnType<typeof Flip.getState> | null>(null);
+
+  const captureFlip = () => {
+    if (prefersReducedMotion() || !gridRef.current) return;
+    flipState.current = Flip.getState(
+      gridRef.current.querySelectorAll('[data-flip-id]')
+    );
+  };
 
   // Sync state when URL changes externally (e.g., category shortcut)
   useEffect(() => {
@@ -62,7 +74,7 @@ export function MenuCatalogPage() {
     if (next.budget) params.set('budget', String(next.budget));
     if (next.q.trim()) params.set('q', next.q.trim());
     const qs = params.toString();
-    navigate(qs ? `/menu?${qs}` : '/menu', { replace: true });
+    navigate(qs ? `/menu?${qs}` : '/menu', { replace: true, scroll: false });
   };
 
   useEffect(() => {
@@ -81,12 +93,21 @@ export function MenuCatalogPage() {
     [products, category, selectedTags, budget, debouncedQuery]
   );
 
+  useLayoutEffect(() => {
+    const state = flipState.current;
+    flipState.current = null;
+    if (!state || !gridRef.current) return;
+    Flip.from(state, { duration: 0.3, ease: 'power2.out' } as Flip.FromToVars);
+  }, [filtered]);
+
   const handleCategory = (cat: string) => {
+    captureFlip();
     setCategory(cat);
     syncUrl({ category: cat, tags: selectedTags, budget, q: debouncedQuery });
   };
 
   const handleToggleTag = (tag: string) => {
+    captureFlip();
     const next = selectedTags.includes(tag)
       ? selectedTags.filter((t) => t !== tag)
       : [...selectedTags, tag];
@@ -95,18 +116,20 @@ export function MenuCatalogPage() {
   };
 
   const handleToggleBudget = (limit: number) => {
+    captureFlip();
     const next = budget === limit ? null : limit;
     setBudget(next);
     syncUrl({ category, tags: selectedTags, budget: next, q: debouncedQuery });
   };
 
   const resetAll = () => {
+    captureFlip();
     setCategory('Semua');
     setSelectedTags([]);
     setBudget(null);
     setQueryInput('');
     setDebouncedQuery('');
-    navigate('/menu', { replace: true });
+    navigate('/menu', { replace: true, scroll: false });
   };
 
   const hasActiveFilters =
@@ -281,9 +304,14 @@ export function MenuCatalogPage() {
       {/* PRODUCT GRID */}
       <section aria-label="Daftar menu" className="w-full max-w-[1200px] mx-auto px-lg md:px-xl flex flex-col gap-xl">
         {filtered.length > 0 ? (
-          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-md md:gap-lg items-stretch">
+          <div
+            ref={gridRef}
+            className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-md md:gap-lg items-stretch"
+          >
             {filtered.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <div key={product.id} data-flip-id={product.id} className="h-full">
+                <ProductCard product={product} />
+              </div>
             ))}
           </div>
         ) : (

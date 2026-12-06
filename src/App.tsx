@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { SmoothScroll } from './components/SmoothScroll';
+import { ClosingWarningAlert } from './components/ClosingWarningAlert';
 import { AppProvider, useApp } from './context/AppContext';
 import { AdminPage } from './pages/AdminPage';
 import { CartPage } from './pages/CartPage';
@@ -9,9 +11,25 @@ import { LandingPage } from './pages/LandingPage';
 import { MenuCatalogPage } from './pages/MenuCatalogPage';
 import { OrderStatusPage } from './pages/OrderStatusPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
+import { useClosingWarning } from './hooks/useClosingWarning';
 
 function AppShell() {
-  const { pathname, toast, dismissToast, navigate } = useApp();
+  const { pathname, settings, toast, dismissToast, navigate } = useApp();
+  const [shownToast, setShownToast] = useState(toast);
+  const [toastClosing, setToastClosing] = useState(false);
+  const { show, minutesUntilClose, dismiss } = useClosingWarning(settings);
+
+  useEffect(() => {
+    if (toast) {
+      setShownToast(toast);
+      setToastClosing(false);
+      return;
+    }
+    if (!shownToast) return;
+    setToastClosing(true);
+    const timer = window.setTimeout(() => setShownToast(null), 180);
+    return () => window.clearTimeout(timer);
+  }, [toast, shownToast]);
 
   const renderPage = () => {
     if (pathname === '/' || pathname === '') {
@@ -42,27 +60,30 @@ function AppShell() {
 
   return (
     <div className="min-h-screen w-full bg-cream text-plum flex flex-col">
+      <SmoothScroll />
       <Header />
       <main className="flex-1 flex flex-col w-full">{renderPage()}</main>
       <Footer />
 
-      {toast && (
+      {shownToast && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-xl right-xl z-40 max-w-[448px] bg-plum text-on-plum rounded-md px-lg py-md flex items-center gap-lg shadow-lg"
+          className={`fixed bottom-xl right-xl z-40 max-w-[448px] bg-plum text-on-plum rounded-md px-lg py-md flex items-center gap-lg shadow-lg mb-[env(safe-area-inset-bottom)] ${
+            toastClosing ? 'toast-exit' : 'toast-enter'
+          }`}
         >
-          <span className="font-body text-body-md text-cream">{toast.message}</span>
-          {toast.actionLabel && toast.actionPath && (
+          <span className="font-body text-body-md text-cream">{shownToast.message}</span>
+          {shownToast.actionLabel && shownToast.actionPath && (
             <button
               type="button"
               onClick={() => {
                 dismissToast();
-                navigate(toast.actionPath!);
+                navigate(shownToast.actionPath!);
               }}
               className="font-label text-label-sm uppercase text-sage shrink-0 min-h-[44px] px-xs font-bold"
             >
-              {toast.actionLabel}
+              {shownToast.actionLabel}
             </button>
           )}
           <button
@@ -76,6 +97,10 @@ function AppShell() {
             </span>
           </button>
         </div>
+      )}
+
+      {show && pathname !== '/admin' && (
+        <ClosingWarningAlert minutesUntilClose={minutesUntilClose} onDismiss={dismiss} />
       )}
     </div>
   );

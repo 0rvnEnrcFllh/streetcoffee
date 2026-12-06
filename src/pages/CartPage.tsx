@@ -1,6 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Flip } from '../lib/flip';
 import { EmptyCartCupDoodle, ResilientImage } from '../components/Doodles';
 import { useApp } from '../context/AppContext';
+import { prefersReducedMotion } from '../lib/smoothScroll';
 import { buildVariantSummary, formatRupiah } from '../shared/pricing';
 
 export function CartPage() {
@@ -19,6 +21,31 @@ export function CartPage() {
 
   const [validating, setValidating] = useState(false);
   const [warnings, setWarnings] = useState<string[]>([]);
+  const [removingId, setRemovingId] = useState<string | null>(null);
+  const listRef = useRef<HTMLElement>(null);
+  const flipState = useRef<ReturnType<typeof Flip.getState> | null>(null);
+
+  useLayoutEffect(() => {
+    const state = flipState.current;
+    flipState.current = null;
+    if (!state || !listRef.current || cart.length === 0) return;
+    Flip.from(state, { duration: 0.25, ease: 'power2.out' } as Flip.FromToVars);
+  }, [cart]);
+
+  const handleRemove = (id: string) => {
+    if (removingId) return;
+    setRemovingId(id);
+    window.setTimeout(() => {
+      if (!prefersReducedMotion() && listRef.current) {
+        const nodes = Array.from(
+          listRef.current.querySelectorAll<HTMLElement>('[data-flip-id]')
+        ).filter((el) => el.dataset.flipId !== id);
+        flipState.current = Flip.getState(nodes);
+      }
+      removeCartItem(id);
+      setRemovingId(null);
+    }, 220);
+  };
 
   const suggestionProduct = useMemo(() => {
     const inCartIds = new Set(cart.map((c) => c.productId));
@@ -89,7 +116,7 @@ export function CartPage() {
         {canUndoRemove && (
           <div
             role="status"
-            className="fixed bottom-xl right-xl z-40 bg-plum text-on-plum rounded-md px-lg py-sm flex items-center gap-lg shadow-lg"
+            className="fixed bottom-xl right-xl z-40 bg-plum text-on-plum rounded-md px-lg py-sm flex items-center gap-lg shadow-lg toast-enter"
           >
             <span className="font-body text-body-md text-cream">Item dihapus.</span>
             <button
@@ -148,7 +175,7 @@ export function CartPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-start">
         {/* LEFT: Item list + Suggestion strip */}
         <div className="lg:col-span-7 flex flex-col gap-xl">
-          <section aria-label="Daftar item keranjang" className="flex flex-col gap-md">
+          <section ref={listRef} aria-label="Daftar item keranjang" className="flex flex-col gap-md">
             {cart.map((item) => {
               const unitPrice =
                 item.basePrice +
@@ -161,7 +188,10 @@ export function CartPage() {
               return (
                 <article
                   key={item.id}
-                  className="bg-oat text-on-oat rounded-md p-md md:p-lg flex items-start sm:items-center gap-md md:gap-lg"
+                  data-flip-id={item.id}
+                  className={`bg-oat text-on-oat rounded-md p-md md:p-lg flex items-start sm:items-center gap-md md:gap-lg ${
+                    removingId === item.id ? 'cart-item-exit' : ''
+                  }`}
                 >
                   <ResilientImage
                     src={item.image}
@@ -182,7 +212,7 @@ export function CartPage() {
                       </div>
                       <button
                         type="button"
-                        onClick={() => removeCartItem(item.id)}
+                        onClick={() => handleRemove(item.id)}
                         aria-label={`Hapus ${item.name}`}
                         className="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full text-muted hover:text-danger hover:bg-cream/60 shrink-0"
                       >
@@ -356,7 +386,7 @@ export function CartPage() {
       {canUndoRemove && (
         <div
           role="status"
-          className="fixed bottom-xl right-xl z-40 bg-plum text-on-plum rounded-md px-lg py-sm flex items-center gap-lg shadow-lg"
+          className="fixed bottom-xl right-xl z-40 bg-plum text-on-plum rounded-md px-lg py-sm flex items-center gap-lg shadow-lg toast-enter"
         >
           <span className="font-body text-body-md text-cream">Item dihapus.</span>
           <button
