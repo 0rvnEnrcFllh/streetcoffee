@@ -1,0 +1,6 @@
+{
+  "name": "StreetCoffee",
+  "description": "Ngopi sesuai mood, jajan sesuai budget. Pesan kopi dan camilan favoritmu tanpa ribet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

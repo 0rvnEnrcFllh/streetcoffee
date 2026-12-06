@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F9F6EF;
+  --color-on-cream: #3A2A2E;
+  --color-oat: #E9E2D6;
+  --color-on-oat: #3A2A2E;
+  --color-latte: #BFAE8E;
+  --color-on-latte: #3A2A2E;
+  --color-plum: #3A2A2E;
+  --color-on-plum: #F9F6EF;
+  --color-forest: #426B55;
+  --color-on-forest: #F9F6EF;
+  --color-sage: #96C7A9;
+  --color-muted: #6B5A5E;
+  --color-danger: #A3321F;
+  --color-on-danger: #F9F6EF;
+
+  --font-display: "Anton", sans-serif;
+  --font-headline: "Anton", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "Space Mono", monospace;
+
+  --radius-sm: 4px;
+  --radius: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-2xl: 32px;
+  --spacing-section: 48px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Type scale helper classes matching the design system */
+.text-display-lg {
+  font-size: clamp(36px, 4.5vw, 64px);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+.text-headline-lg {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.1;
+  font-weight: 400;
+}
+
+.text-headline-md {
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 400;
+}
+
+.text-body-lg {
+  font-size: 18px;
+  line-height: 27px;
+}
+
+.text-body-md {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.text-label-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+}
+
+.text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+}

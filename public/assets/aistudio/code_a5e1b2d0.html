@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kopi Susu Street — StreetCoffee (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream': '#F9F6EF',
+        'on-cream': '#3A2A2E',
+        'oat': '#E9E2D6',
+        'on-oat': '#3A2A2E',
+        'latte': '#BFAE8E',
+        'on-latte': '#3A2A2E',
+        'plum': '#3A2A2E',
+        'on-plum': '#F9F6EF',
+        'forest': '#426B55',
+        'on-forest': '#F9F6EF',
+        'sage': '#96C7A9',
+        'muted': '#6B5A5E',
+        'danger': '#A3321F',
+        'on-danger': '#F9F6EF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-cream text-plum font-body text-body-md antialiased overflow-x-hidden">
+  <div class="min-h-[1024px] w-full bg-cream flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- DESKTOP HEADER (matching Catalog Desktop shell) -->
+    <header class="sticky top-0 z-30 bg-cream border-b border-plum/10">
+      <div class="max-w-[1200px] mx-auto px-xl py-md flex items-center justify-between gap-lg">
+        <a href="../landing-page-desktop/StreetCoffeeLandingDesktop.html" class="inline-flex items-center min-h-[44px] font-headline text-headline-md uppercase tracking-tight text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+          <span data-design-text-token="headline-md">StreetCoffee</span>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex items-center gap-md">
+          <a href="../menu-catalog-desktop/MenuCatalogDesktop.html" class="inline-flex items-center justify-center min-h-[44px] px-lg rounded bg-oat font-label text-label-md uppercase text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+            <span data-design-text-token="label-md">Menu</span>
+          </a>
+
+          <button id="header-cart-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-label="Lihat Keranjang, 2 item, Rp50.000" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-full bg-forest text-on-forest font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-sm">Keranjang</span>
+            <span id="header-cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-hidden="true" class="inline-flex items-center justify-center min-w-6 h-6 px-xs rounded-full bg-cream text-plum font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+            <span id="header-cart-total" class="font-label text-label-sm text-cream tabular-nums" data-design-text-token="label-sm">· Rp50.000</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-xl pt-xl pb-section flex flex-col gap-xl">
+
+      <!-- Back link -->
+      <div>
+        <a href="../menu-catalog-desktop/MenuCatalogDesktop.html" class="inline-flex items-center gap-sm min-h-[44px] px-md rounded-full bg-oat text-plum font-label text-label-sm uppercase hover:bg-latte/40 transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-sm">Kembali ke Menu</span>
+        </a>
+      </div>
+
+      <!-- 2-COLUMN DESKTOP DETAIL LAYOUT -->
+      <div class="grid grid-cols-12 gap-2xl items-start">
+
+        <!-- LEFT COLUMN: Photo + Expandable Guide -->
+        <div class="col-span-5 flex flex-col gap-lg">
+          <div class="relative w-full rounded-xl overflow-hidden bg-oat">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkLGHKfMTkoWi3on0zLu8nmQowrlSzfYtzbFctQLfew-mKUageAD62i-KoxzJ-aOqTZsUBToC1OSMd-gJHPNr88pTozlcZ1LeA92MqeLrX9u12lhs_j-U3uzhGcGeRBM2mtCcHafieZzDC18wdPChD2zpMGCXQA9R67gfRvYLBO2S8NQAuYvCD9PzSH7Hbe8iLu7UrZfnA5htVpFOUaXfuC3SAKhUbPcI7-kWtXCEAVYJGqxvhMiQ" alt="Kopi Susu Street es kopi susu gula aren" class="w-full aspect-[4/5] object-cover block">
+            <div class="absolute bottom-0 left-0 bg-cream pt-sm pr-md rounded-tr-lg">
+              <span class="inline-block px-md py-xs rounded-full bg-forest text-on-forest font-label text-label-sm uppercase" data-design-text-token="label-sm">Best Seller</span>
+            </div>
+          </div>
+
+          <!-- Expandable Guide: Bingung pilih yang mana? -->
+          <details class="group bg-oat rounded-md p-lg">
+            <summary class="flex items-center justify-between gap-md min-h-[44px] cursor-pointer list-none font-headline text-headline-md uppercase text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+              <span data-design-text-token="headline-md">Bingung pilih yang mana?</span>
+              <span class="material-symbols-outlined text-[22px] text-forest transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+
+            <div class="pt-md mt-md border-t border-plum/10 flex flex-col gap-md">
+              <div class="bg-cream rounded-md p-md flex items-end justify-around gap-md">
+                <div class="flex flex-col items-center gap-xs">
+                  <svg width="32" height="44" viewBox="0 0 32 44" fill="none" stroke="#3A2A2E" stroke-width="1.5" aria-hidden="true">
+                    <path d="M6 10h20l-2.5 28h-15L6 10Z"></path>
+                    <path d="M4 10h24"></path>
+                  </svg>
+                  <span class="font-label text-label-sm uppercase text-plum" data-design-text-token="label-sm">Regular · 350ml</span>
+                </div>
+                <div class="flex flex-col items-center gap-xs">
+                  <svg width="40" height="56" viewBox="0 0 40 56" fill="none" stroke="#426B55" stroke-width="1.5" aria-hidden="true">
+                    <path d="M7 10h26l-3.5 40h-19L7 10Z"></path>
+                    <path d="M4 10h32"></path>
+                  </svg>
+                  <span class="font-label text-label-sm uppercase text-forest font-bold" data-design-text-token="label-sm">Large · 500ml</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-sm font-body text-body-md text-plum">
+                <p data-design-text-token="body-md"><strong>Gula:</strong> 0% tanpa tambahan gula (tetap ada manis alami susu/aren), 50% pas buat harian, 100% standar manis StreetCoffee.</p>
+                <p data-design-text-token="body-md"><strong>Es:</strong> Less (±50% es, rasa lebih pekat), Normal (seimbang), Extra (paling dingin).</p>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- RIGHT COLUMN: Info, Option Groups, Note, Stepper + CTA -->
+        <div class="col-span-7 flex flex-col gap-lg">
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-md">
+              <span class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">Kopi</span>
+              <span class="font-label text-label-md font-bold text-plum tabular-nums" data-design-text-token="label-md">Rp22.000</span>
+            </div>
+            <h1 class="font-headline text-display-lg uppercase text-plum" data-design-text-token="display-lg">
+              Kopi Susu Street
+            </h1>
+            <p class="font-body text-body-lg text-muted text-pretty max-w-prose" data-design-text-token="body-lg">
+              Espresso house blend dipadu susu creamy dan gula aren asli. Pas buat nemenin nugas atau nongkrong sore.
+            </p>
+          </div>
+
+          <!-- Ukuran & Suhu side by side on desktop -->
+          <div class="grid grid-cols-2 gap-lg">
+            <div class="bg-oat rounded-md p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <h2 class="font-headline text-headline-md uppercase text-plum" data-design-text-token="headline-md">Ukuran</h2>
+                <span class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">Wajib</span>
+              </div>
+              <div class="flex flex-wrap gap-sm" role="radiogroup" aria-label="Ukuran">
+                <button type="button" data-group="size" data-delta="0" aria-pressed="true" class="opt-chip inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-full bg-forest text-on-forest font-label text-label-md">
+                  <span data-design-text-token="label-md">Regular</span>
+                </button>
+                <button type="button" data-group="size" data-delta="5000" aria-pressed="false" class="opt-chip inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-full bg-cream text-on-cream border border-plum/15 font-label text-label-md">
+                  <span data-design-text-token="label-md">Large +Rp5.000</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-oat rounded-md p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-sm">
+                <h2 class="font-headline text-headline-md uppercase text-plum" data-design-text-token="headline-md">Suhu</h2>
+                <span class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">Wajib</span>
+              </div>
+              <div class="flex flex-wrap gap-sm" role="radiogroup" aria-label="Suhu">
+                <button type="button" data-group="temp" data-val="Hot" aria-pressed="false" class="opt-chip inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-full bg-cream text-on-cream border border-plum/15 font-label text-label-md">
+                  <span data-design-text-token="label-md">Hot</span>
+                </button>
+                <button type="button" data-group="temp" data-val="Iced" aria-pressed="true" class="opt-chip inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-full bg-forest text-on-forest font-label text-label-md">
+                  <span data-design-text-token="label-md">Iced</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Level Gula -->
+          <div class="bg-oat rounded-md p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 class="font-headline text-headline-md uppercase text-plum" data-design-text-token="headline-md">Level Gula</h2>
+              <span class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">Wajib · Pilih 1</span>
+            </div>
+            <div class="flex flex-wrap gap-sm" role="radiogroup" aria-label="Level Gula">
+              <button type="button" data-group="sugar" aria-pressed="false" class="opt-chip inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-full bg-cream text-on-cream border border-plum/15 font-label text-label-md">
+                <span data-design-text-token="label-md">0%</span>
+              </button>
+              <button type="button" data-group="sugar" aria-pressed="false" class="opt-chip inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-full bg-cream text-on-cream border border-plum/15 font-label text-label-md">
+                <span data-design-text-token="label-md">25%</span>
+              </button>
+              <button type="button" data-group="sugar" aria-pressed="false" class="opt-chip inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-full bg-cream text-on-cream border border-plum/15 font-label text-label-md">
+                <span data-design-text-token="label-md">50%</span>
+              </button>
+              <button type="button" data-group="sugar" aria-pressed="true" class="opt-chip inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-full bg-forest text-on-forest font-label text-label-md">
+                <span data-design-text-token="label-md">100%</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Level Es (shown only when Iced) -->
+          <div id="ice-group" class="bg-oat rounded-md p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 class="font-headline text-headline-md uppercase text-plum" data-design-text-token="headline-md">Level Es</h2>
+              <span class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">Khusus Iced</span>
+            </div>
+            <div class="flex flex-wrap gap-sm" role="radiogroup" aria-label="Level Es">
+              <button type="button" data-group="ice" aria-pressed="false" class="opt-chip inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-full bg-cream text-on-cream border border-plum/15 font-label text-label-md">
+                <span data-design-text-token="label-md">Less</span>
+              </button>
+              <button type="button" data-group="ice" aria-pressed="true" class="opt-chip inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-full bg-forest text-on-forest font-label text-label-md">
+                <span data-design-text-token="label-md">Normal</span>
+              </button>
+              <button type="button" data-group="ice" aria-pressed="false" class="opt-chip inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-full bg-cream text-on-cream border border-plum/15 font-label text-label-md">
+                <span data-design-text-token="label-md">Extra</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Topping (max 3, with one Habis disabled) -->
+          <div class="bg-oat rounded-md p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 class="font-headline text-headline-md uppercase text-plum" data-design-text-token="headline-md">Topping</h2>
+              <span class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">Opsional · Maks 3</span>
+            </div>
+            <div class="flex flex-wrap gap-sm" role="group" aria-label="Topping">
+              <button type="button" data-topping data-delta="6000" aria-pressed="true" class="top-chip inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-full bg-forest text-on-forest font-label text-label-md">
+                <span data-design-text-token="label-md">Boba +Rp6.000</span>
+              </button>
+              <button type="button" data-topping data-delta="7000" aria-pressed="false" class="top-chip inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-full bg-cream text-on-cream border border-plum/15 font-label text-label-md">
+                <span data-design-text-token="label-md">Cheese Foam +Rp7.000</span>
+              </button>
+              <button type="button" data-topping data-delta="5000" aria-pressed="true" class="top-chip inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded-full bg-forest text-on-forest font-label text-label-md">
+                <span data-design-text-token="label-md">Extra Shot +Rp5.000</span>
+              </button>
+              <button type="button" disabled aria-label="Oat Milk habis" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-full bg-cream/60 text-muted border border-plum/10 font-label text-label-md cursor-not-allowed">
+                <span data-design-text-token="label-md">Oat Milk</span>
+                <span class="px-sm py-xs rounded-full bg-danger text-on-danger font-label text-label-sm uppercase" data-design-text-token="label-sm">Habis</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional Note -->
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <label for="order-note" class="font-label text-label-sm uppercase text-plum" data-design-text-token="label-sm">Catatan (Opsional)</label>
+              <span id="note-counter" class="font-label text-label-sm text-muted tabular-nums" data-design-text-token="label-sm">0/100</span>
+            </div>
+            <textarea id="order-note" maxlength="100" rows="2" placeholder="Contoh: esnya dipisah ya" class="w-full rounded-md bg-oat text-plum placeholder:text-muted font-body text-body-md p-md border border-plum/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest focus:border-forest"></textarea>
+          </div>
+
+          <!-- Stepper + Primary CTA Row -->
+          <div class="flex items-center gap-lg pt-sm">
+            <div class="flex items-center gap-md bg-oat rounded-md px-md py-xs">
+              <button id="qty-minus" type="button" aria-label="Kurangi jumlah" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-cream text-plum border border-plum/15 hover:bg-latte/40">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+              </button>
+              <span id="qty-value" class="font-label text-label-md font-bold text-plum min-w-6 text-center tabular-nums" data-design-text-token="label-md">1</span>
+              <button id="qty-plus" type="button" aria-label="Tambah jumlah" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-forest text-on-forest hover:opacity-90">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+
+            <button id="add-to-cart-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 inline-flex items-center justify-center min-h-[48px] px-xl py-md rounded bg-forest text-on-forest font-label text-label-md uppercase tracking-wider transition-colors duration-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum tabular-nums">
+              <span id="add-btn-label" data-design-text-token="label-md">Masukin Keranjang · Rp33.000</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- DESKTOP PLUM FOOTER -->
+    <footer class="mt-auto bg-plum text-on-plum py-2xl">
+      <div class="max-w-[1200px] mx-auto px-xl flex flex-col gap-xl">
+        <div class="grid grid-cols-12 gap-xl">
+          <div class="col-span-5 flex flex-col gap-xs">
+            <span class="font-headline text-headline-md uppercase text-cream" data-design-text-token="headline-md">StreetCoffee</span>
+            <p class="font-body text-body-md text-cream/80 max-w-prose" data-design-text-token="body-md">
+              Ngopi sesuai mood, jajan sesuai budget. Pickup &amp; dine-in only.
+            </p>
+          </div>
+          <div class="col-span-7 grid grid-cols-3 gap-lg font-label text-label-sm text-cream/85">
+            <div>
+              <span class="uppercase text-sage block mb-xs" data-design-text-token="label-sm">Alamat Outlet</span>
+              <p data-design-text-token="label-sm">Jl. Contoh Kopi No. 12, Kebayoran Baru, Jakarta Selatan</p>
+            </div>
+            <div>
+              <span class="uppercase text-sage block mb-xs" data-design-text-token="label-sm">Jam Buka</span>
+              <p data-design-text-token="label-sm">Senin – Minggu · 08:00 – 22:00 WIB</p>
+            </div>
+            <div>
+              <span class="uppercase text-sage block mb-xs" data-design-text-token="label-sm">Kontak</span>
+              <p data-design-text-token="label-sm">halo@streetcoffee.example · 0812-0000-0000</p>
+            </div>
+          </div>
+        </div>
+        <div class="pt-md border-t border-cream/15 flex items-center justify-between gap-md">
+          <span class="font-label text-label-sm text-cream/70" data-design-text-token="label-sm">© 2026 StreetCoffee</span>
+          <div class="flex items-center gap-sm">
+            <a href="../landing-page-desktop/StreetCoffeeLandingDesktop.html" class="inline-flex items-center min-h-[44px] px-sm font-label text-label-sm uppercase text-cream hover:text-sage"><span data-design-text-token="label-sm">Instagram</span></a>
+            <a href="../landing-page-desktop/StreetCoffeeLandingDesktop.html" class="inline-flex items-center min-h-[44px] px-sm font-label text-label-sm uppercase text-cream hover:text-sage"><span data-design-text-token="label-sm">TikTok</span></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var basePrice = 22000;
+      var sizeDelta = 0;
+      var qty = 1;
+      var cartItems = 2;
+      var cartTotal = 50000;
+
+      var addBtnLabel = document.getElementById('add-btn-label');
+      var qtyValue = document.getElementById('qty-value');
+      var iceGroup = document.getElementById('ice-group');
+      var noteEl = document.getElementById('order-note');
+      var noteCounter = document.getElementById('note-counter');
+      var headerCount = document.getElementById('header-cart-count');
+      var headerTotal = document.getElementById('header-cart-total');
+
+      function formatRupiah(n) {
+        return 'Rp' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function setChipStyle(el, active) {
+        el.setAttribute('aria-pressed', active ? 'true' : 'false');
+        el.classList.toggle('bg-forest', active);
+        el.classList.toggle('text-on-forest', active);
+        el.classList.toggle('bg-cream', !active);
+        el.classList.toggle('text-on-cream', !active);
+        if (!active) {
+          el.classList.add('border', 'border-plum/15');
+        } else {
+          el.classList.remove('border', 'border-plum/15');
+        }
+      }
+
+      function currentUnitTotal() {
+        var toppingDelta = 0;
+        document.querySelectorAll('[data-topping][aria-pressed="true"]').forEach(function (t) {
+          toppingDelta += parseInt(t.getAttribute('data-delta'), 10) || 0;
+        });
+        return basePrice + sizeDelta + toppingDelta;
+      }
+
+      function recalc() {
+        var total = currentUnitTotal() * qty;
+        if (addBtnLabel) {
+          addBtnLabel.textContent = 'Masukin Keranjang · ' + formatRupiah(total);
+        }
+      }
+
+      document.querySelectorAll('.opt-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var group = btn.getAttribute('data-group');
+          document.querySelectorAll('.opt-chip[data-group="' + group + '"]').forEach(function (x) {
+            setChipStyle(x, x === btn);
+          });
+          if (group === 'size') {
+            sizeDelta = parseInt(btn.getAttribute('data-delta'), 10) || 0;
+          }
+          if (group === 'temp' && iceGroup) {
+            iceGroup.classList.toggle('hidden', btn.getAttribute('data-val') === 'Hot');
+          }
+          recalc();
+        });
+      });
+
+      document.querySelectorAll('[data-topping]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var isPressed = btn.getAttribute('aria-pressed') === 'true';
+          var activeCount = document.querySelectorAll('[data-topping][aria-pressed="true"]').length;
+          if (!isPressed && activeCount >= 3) return;
+          setChipStyle(btn, !isPressed);
+          recalc();
+        });
+      });
+
+      document.getElementById('qty-minus').addEventListener('click', function () {
+        if (qty > 1) {
+          qty -= 1;
+          qtyValue.textContent = String(qty);
+          recalc();
+        }
+      });
+
+      document.getElementById('qty-plus').addEventListener('click', function () {
+        if (qty < 20) {
+          qty += 1;
+          qtyValue.textContent = String(qty);
+          recalc();
+        }
+      });
+
+      if (noteEl && noteCounter) {
+        noteEl.addEventListener('input', function () {
+          noteCounter.textContent = noteEl.value.length + '/100';
+        });
+      }
+
+      document.getElementById('add-to-cart-btn').addEventListener('click', function () {
+        cartItems += qty;
+        cartTotal += currentUnitTotal() * qty;
+        if (headerCount) headerCount.querySelector('span').textContent = String(cartItems);
+        if (headerTotal) headerTotal.textContent = '· ' + formatRupiah(cartTotal);
+      });
+    })();
+  </script>
+
+
+</body></html>

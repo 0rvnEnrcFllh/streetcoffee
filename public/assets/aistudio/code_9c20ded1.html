@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout Step 1 (Error) — StreetCoffee (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream': '#F9F6EF',
+        'on-cream': '#3A2A2E',
+        'oat': '#E9E2D6',
+        'on-oat': '#3A2A2E',
+        'latte': '#BFAE8E',
+        'on-latte': '#3A2A2E',
+        'plum': '#3A2A2E',
+        'on-plum': '#F9F6EF',
+        'forest': '#426B55',
+        'on-forest': '#F9F6EF',
+        'sage': '#96C7A9',
+        'muted': '#6B5A5E',
+        'danger': '#A3321F',
+        'on-danger': '#F9F6EF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '10px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"Anton"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['40px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-cream text-plum font-body text-body-md antialiased overflow-x-hidden">
+  <div class="min-h-[1024px] w-full bg-cream flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- DESKTOP HEADER -->
+    <header class="sticky top-0 z-30 bg-cream border-b border-plum/10">
+      <div class="max-w-[1200px] mx-auto px-xl py-md flex items-center justify-between gap-lg">
+        <a href="../landing-page-desktop/StreetCoffeeLandingDesktop.html" class="inline-flex items-center min-h-[44px] font-headline text-headline-md uppercase tracking-tight text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+          <span data-design-text-token="headline-md">StreetCoffee</span>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex items-center gap-md">
+          <a href="../menu-catalog-desktop/MenuCatalogDesktop.html" class="inline-flex items-center justify-center min-h-[44px] px-lg rounded font-label text-label-md uppercase text-plum hover:bg-oat transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+            <span data-design-text-token="label-md">Menu</span>
+          </a>
+
+          <a href="../cart-desktop/CartDesktop.html" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-full bg-oat text-plum hover:bg-latte/40 font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-sm">Keranjang</span>
+            <span class="inline-flex items-center justify-center min-w-6 h-6 px-xs rounded-full bg-forest text-on-forest font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+            <span class="font-label text-label-sm text-plum tabular-nums" data-design-text-token="label-sm">· Rp92.400</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-xl pt-xl pb-section flex flex-col gap-xl">
+
+      <!-- TOP BAR: Back + Title + Step Counter -->
+      <div class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <a href="../cart-desktop/CartDesktop.html" aria-label="Kembali ke keranjang" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-oat text-plum hover:bg-latte/40">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 class="font-headline text-display-lg uppercase text-plum" data-design-text-token="display-lg">
+            CHECKOUT
+          </h1>
+        </div>
+        <span class="font-label text-label-md uppercase text-muted tabular-nums" data-design-text-token="label-md">Step 1 of 3</span>
+      </div>
+
+      <!-- PROGRESS INDICATOR -->
+      <div aria-label="Progres checkout" class="flex flex-col gap-xs">
+        <div class="grid grid-cols-3 gap-sm">
+          <span class="h-2 rounded-full bg-forest"></span>
+          <span class="h-2 rounded-full bg-oat"></span>
+          <span class="h-2 rounded-full bg-oat"></span>
+        </div>
+        <span class="font-label text-label-sm uppercase text-forest" data-design-text-token="label-sm">1. Data &amp; Pengambilan</span>
+      </div>
+
+      <!-- 2-COLUMN DESKTOP CHECKOUT -->
+      <div class="grid grid-cols-12 gap-2xl items-start">
+
+        <!-- LEFT: Step 1 Form with Inline Errors -->
+        <section aria-labelledby="step1-heading" class="col-span-7 bg-oat rounded-xl p-xl flex flex-col gap-lg">
+          <h2 id="step1-heading" class="font-headline text-headline-lg uppercase text-plum" data-design-text-token="headline-lg">
+            DATA &amp; PENGAMBILAN
+          </h2>
+
+          <!-- First error field highlighted -->
+          <div class="flex flex-col gap-xs">
+            <label for="cust-name-err" class="font-label text-label-sm uppercase text-danger font-bold" data-design-text-token="label-sm">Nama Pemesan</label>
+            <input id="cust-name-err" type="text" aria-invalid="true" aria-describedby="err-name" placeholder="Contoh: Raka" class="w-full min-h-[48px] px-md rounded-md bg-cream text-plum placeholder:text-muted font-body text-body-md border-2 border-danger focus:outline-none focus-visible:ring-2 focus-visible:ring-danger">
+            <p id="err-name" class="font-body text-body-md text-danger flex items-center gap-xs" data-design-text-token="body-md">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">error</span>
+              <span>Isi nama dulu ya, biar pesanan lo nggak ketuker.</span>
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="cust-wa-err" class="font-label text-label-sm uppercase text-danger font-bold" data-design-text-token="label-sm">Nomor WhatsApp</label>
+            <input id="cust-wa-err" type="tel" inputmode="tel" value="0812" aria-invalid="true" aria-describedby="err-wa" class="w-full min-h-[48px] px-md rounded-md bg-cream text-plum font-body text-body-md border-2 border-danger focus:outline-none focus-visible:ring-2 focus-visible:ring-danger">
+            <p id="err-wa" class="font-body text-body-md text-danger flex items-center gap-xs" data-design-text-token="body-md">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">error</span>
+              <span>Nomornya belum pas. Contoh: 081234567890.</span>
+            </p>
+          </div>
+
+          <!-- Dine-in selected so Table Number error is shown -->
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label-sm uppercase text-plum" data-design-text-token="label-sm">Metode Pengambilan</span>
+            <div class="grid grid-cols-2 gap-md" role="radiogroup" aria-label="Metode pengambilan">
+              <button type="button" aria-pressed="false" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-md rounded-md bg-cream text-plum border border-plum/15 font-label text-label-md uppercase">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">takeout_dining</span>
+                <span data-design-text-token="label-md">Pickup</span>
+              </button>
+              <button type="button" aria-pressed="true" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-md rounded-md bg-forest text-on-forest font-label text-label-md uppercase">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restaurant</span>
+                <span data-design-text-token="label-md">Dine-in</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="table-err" class="font-label text-label-sm uppercase text-danger font-bold" data-design-text-token="label-sm">Nomor Meja</label>
+            <input id="table-err" type="text" inputmode="numeric" aria-invalid="true" aria-describedby="err-table" placeholder="Contoh: 07" class="w-full min-h-[48px] px-md rounded-md bg-cream text-plum placeholder:text-muted font-body text-body-md border-2 border-danger focus:outline-none focus-visible:ring-2 focus-visible:ring-danger">
+            <p id="err-table" class="font-body text-body-md text-danger flex items-center gap-xs" data-design-text-token="body-md">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">error</span>
+              <span>Isi nomor meja. Cek angka yang ada di meja lo.</span>
+            </p>
+          </div>
+        </section>
+
+        <!-- RIGHT: Sticky Collapsible Order Summary + CTA -->
+        <aside aria-label="Ringkasan pesanan" class="col-span-5 bg-oat rounded-xl p-xl flex flex-col gap-lg sticky top-[88px]">
+          <details open class="group">
+            <summary class="flex items-center justify-between gap-md min-h-[44px] cursor-pointer list-none">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm uppercase text-muted" data-design-text-token="label-sm">Ringkasan Pesanan · 3 Item</span>
+                <span class="font-headline text-headline-md uppercase text-plum" data-design-text-token="headline-md">Rincian Biaya</span>
+              </div>
+              <span class="material-symbols-outlined text-[22px] text-plum transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+
+            <div class="pt-md mt-md border-t border-plum/10 flex flex-col gap-sm font-body text-body-md text-plum">
+              <div class="flex justify-between gap-sm">
+                <span data-design-text-token="body-md">2× Kopi Susu Street (Large, Boba)</span>
+                <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Rp66.000</span>
+              </div>
+              <div class="flex justify-between gap-sm">
+                <span data-design-text-token="body-md">1× Kentang Goreng Herb</span>
+                <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Rp18.000</span>
+              </div>
+              <div class="flex justify-between gap-sm text-muted pt-xs border-t border-plum/10">
+                <span data-design-text-token="body-md">Pajak (10%)</span>
+                <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Rp8.400</span>
+              </div>
+            </div>
+          </details>
+
+          <div class="pt-md border-t border-plum/15 flex items-center justify-between">
+            <span class="font-headline text-headline-md uppercase text-plum" data-design-text-token="headline-md">Total</span>
+            <span class="font-label text-label-md font-bold text-plum tabular-nums" data-design-text-token="label-md">Rp92.400</span>
+          </div>
+
+          <button type="button" class="w-full inline-flex items-center justify-center min-h-[48px] px-xl py-md rounded bg-forest text-on-forest font-label text-label-md uppercase tracking-wider focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum">
+            <span data-design-text-token="label-md">Lanjut ke Pembayaran</span>
+          </button>
+        </aside>
+
+      </div>
+
+    </main>
+
+    <!-- DESKTOP PLUM FOOTER -->
+    <footer class="mt-auto bg-plum text-on-plum py-2xl">
+      <div class="max-w-[1200px] mx-auto px-xl flex flex-col gap-xl">
+        <div class="grid grid-cols-12 gap-xl">
+          <div class="col-span-5 flex flex-col gap-xs">
+            <span class="font-headline text-headline-md uppercase text-cream" data-design-text-token="headline-md">StreetCoffee</span>
+            <p class="font-body text-body-md text-cream/80 max-w-prose" data-design-text-token="body-md">
+              Ngopi sesuai mood, jajan sesuai budget. Pickup &amp; dine-in only.
+            </p>
+          </div>
+          <div class="col-span-7 grid grid-cols-3 gap-lg font-label text-label-sm text-cream/85">
+            <div>
+              <span class="uppercase text-sage block mb-xs" data-design-text-token="label-sm">Alamat Outlet</span>
+              <p data-design-text-token="label-sm">Jl. Contoh Kopi No. 12, Kebayoran Baru, Jakarta Selatan</p>
+            </div>
+            <div>
+              <span class="uppercase text-sage block mb-xs" data-design-text-token="label-sm">Jam Buka</span>
+              <p data-design-text-token="label-sm">Senin – Minggu · 08:00 – 22:00 WIB</p>
+            </div>
+            <div>
+              <span class="uppercase text-sage block mb-xs" data-design-text-token="label-sm">Kontak</span>
+              <p data-design-text-token="label-sm">halo@streetcoffee.example · 0812-0000-0000</p>
+            </div>
+          </div>
+        </div>
+        <div class="pt-md border-t border-cream/15 flex items-center justify-between gap-md">
+          <span class="font-label text-label-sm text-cream/70" data-design-text-token="label-sm">© 2026 StreetCoffee</span>
+          <div class="flex items-center gap-sm">
+            <a href="../landing-page-desktop/StreetCoffeeLandingDesktop.html" class="inline-flex items-center min-h-[44px] px-sm font-label text-label-sm uppercase text-cream hover:text-sage"><span data-design-text-token="label-sm">Instagram</span></a>
+            <a href="../landing-page-desktop/StreetCoffeeLandingDesktop.html" class="inline-flex items-center min-h-[44px] px-sm font-label text-label-sm uppercase text-cream hover:text-sage"><span data-design-text-token="label-sm">TikTok</span></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
