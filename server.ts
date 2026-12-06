@@ -2,7 +2,6 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import express, { type Request, type Response, type NextFunction } from 'express';
-import { createServer as createViteServer } from 'vite';
 import {
   buildVariantSummary,
   canTransitionOrderStatus,
@@ -29,14 +28,48 @@ import type {
   StoreState,
 } from './src/shared/types';
 
+const IS_VERCEL = Boolean(process.env.VERCEL);
 const PORT = Number(process.env.PORT || 3000);
-const DATA_DIR = path.resolve(process.cwd(), '.data');
+const DATA_DIR = IS_VERCEL
+  ? path.join('/tmp', 'streetcoffee-data')
+  : path.resolve(process.cwd(), '.data');
 const STORE_PATH = path.join(DATA_DIR, 'store.json');
 const ADMIN_PASSWORDS = new Set([
   process.env.ADMIN_PASSWORD || 'streetcoffee2026',
   'admin123',
 ]);
+const ADMIN_TOKEN_SECRET =
+  process.env.ADMIN_TOKEN_SECRET || 'streetcoffee-admin-hmac-2026';
 const ADMIN_TOKENS = new Set<string>();
+
+function createAdminToken(): string {
+  const payload = `${Date.now()}.${crypto.randomBytes(8).toString('hex')}`;
+  const sig = crypto
+    .createHmac('sha256', ADMIN_TOKEN_SECRET)
+    .update(payload)
+    .digest('hex');
+  const token = `${payload}.${sig}`;
+  ADMIN_TOKENS.add(token);
+  return token;
+}
+
+function isValidAdminToken(token: string): boolean {
+  if (!token) return false;
+  if (ADMIN_TOKENS.has(token)) return true;
+  const parts = token.split('.');
+  if (parts.length !== 3) return false;
+  const [tsStr, nonce, sig] = parts;
+  const ts = Number(tsStr);
+  if (!Number.isFinite(ts) || Date.now() - ts > 24 * 60 * 60 * 1000) {
+    return false;
+  }
+  const expected = crypto
+    .createHmac('sha256', ADMIN_TOKEN_SECRET)
+    .update(`${tsStr}.${nonce}`)
+    .digest('hex');
+  if (sig.length !== expected.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
+}
 
 function createDefaultStore(): StoreState {
   return {
@@ -87,7 +120,11 @@ function loadStore(): StoreState {
     return parsed;
   } catch {
     const initial = createDefaultStore();
-    fs.writeFileSync(STORE_PATH, JSON.stringify(initial, null, 2));
+    try {
+      fs.writeFileSync(STORE_PATH, JSON.stringify(initial, null, 2));
+    } catch {
+      // Ignore write failures in read-only serverless environments
+    }
     return initial;
   }
 }
@@ -95,10 +132,14 @@ function loadStore(): StoreState {
 let store: StoreState = loadStore();
 
 function saveStore() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(STORE_PATH, JSON.stringify(store, null, 2));
+  } catch {
+    // Ignore filesystem write errors in read-only serverless environments
   }
-  fs.writeFileSync(STORE_PATH, JSON.stringify(store, null, 2));
 }
 
 // SSE subscribers keyed by order token
@@ -306,19 +347,16 @@ function validateAndPriceCartItems(clientItems: CartItem[]): {
 function requireAdmin(req: Request, res: Response, next: NextFunction) {
   const auth = req.headers.authorization || '';
   const token = auth.replace(/^Bearer\s+/i, '').trim();
-  if (!token || !ADMIN_TOKENS.has(token)) {
+  if (!isValidAdminToken(token)) {
     res.status(401).json({ error: 'Silakan login sebagai staff/owner terlebih dahulu.' });
     return;
   }
   next();
 }
 
-async function startServer() {
+export function createApiApp() {
   const app = express();
   app.use(express.json());
-
-  // Periodic expiration sweep every 30s
-  setInterval(expirePendingOrdersIfNeeded, 30000);
 
   app.get('/api/bootstrap', (_req, res) => {
     expirePendingOrdersIfNeeded();
@@ -617,8 +655,7 @@ async function startServer() {
       res.status(401).json({ error: 'PIN/Password staff salah.' });
       return;
     }
-    const token = crypto.randomBytes(24).toString('hex');
-    ADMIN_TOKENS.add(token);
+    const token = createAdminToken();
     res.json({ token, role: 'owner' });
   });
 
@@ -815,6 +852,15 @@ async function startServer() {
     res.json({ settings: store.settings });
   });
 
+  return app;
+}
+
+async function startServer() {
+  const app = createApiApp();
+
+  // Periodic expiration sweep every 30s
+  setInterval(expirePendingOrdersIfNeeded, 30000);
+
   // Vite or static production middleware
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(process.cwd(), 'dist');
@@ -823,6 +869,7 @@ async function startServer() {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   } else {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -835,4 +882,6 @@ async function startServer() {
   });
 }
 
-startServer();
+if (!IS_VERCEL) {
+  startServer();
+}
